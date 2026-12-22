@@ -131,7 +131,11 @@ app.use(express.static(path.join(REPO_ROOT, "packages", "shim", "dist")));
 
 app.use(express.static(config.obsidianAssetsPath));
 
-const server = app.listen(config.port, async () => {
+// HOST=127.0.0.1 keeps an unauthenticated instance off the LAN when a
+// reverse proxy (such as portal) is the only intended entry point.
+const listenHost = process.env.HOST || undefined;
+
+const server = app.listen(config.port, listenHost, async () => {
   console.log(`[ignis] Server running on http://localhost:${config.port}`);
   console.log(`[ignis] Vault root: ${config.vaultRoot}`);
   console.log(`[ignis] Vaults: ${Object.keys(config.vaults).join(", ")}`);
