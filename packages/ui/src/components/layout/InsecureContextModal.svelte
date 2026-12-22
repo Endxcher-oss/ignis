@@ -14,7 +14,7 @@
 </script>
 
 <Modal
-  title="Insecure connection"
+  title="不安全连接"
   width="700px"
   closeOnOverlayClick={false}
   bind:this={modalRef}
@@ -26,53 +26,52 @@
       <span class="callout-icon"><TriangleAlert size="1.25rem" /></span>
       <div class="callout-text">
         <p class="callout-title">
-          Obsidian is partially broken on this connection.
+          Obsidian 在此连接下部分功能无法使用。
         </p>
         <p>
-          The browser blocks some APIs from insecure pages, so some of
-          Obsidian's features are broken as a result. Please use one of these
-          fixes in order to get a properly functioning app:
+          浏览器会阻止不安全页面的某些 API，因此 Obsidian 的部分功能无法正常工作。
+          请尝试以下任一修复方法，以获得功能完整的应用：
         </p>
       </div>
     </div>
 
     <section class="fix">
       <div class="fix-head">
-        <span class="fix-title">Serve over HTTPS</span>
-        <span class="badge badge-accent">Recommended</span>
+        <span class="fix-title">通过 HTTPS 提供服务</span>
+        <span class="badge badge-accent">推荐</span>
       </div>
       <p>
-        Serve Ignis over HTTPS with <code>tailscale serve</code> or a TLS
-        reverse proxy. Setup is covered in the
+        使用 <code>tailscale serve</code> 或 TLS 反向代理通过 HTTPS 提供
+        Ignis。相关设置方法请参阅
         <a
           href="https://ignis.thiefling.com/docs/security/remote-access/#running-without-tls"
           target="_blank"
-          rel="noopener">remote access guide</a
-        >.
+          rel="noopener">远程访问指南</a
+        >。
       </p>
     </section>
 
     <section class="fix">
       <div class="fix-head">
-        <span class="fix-title">Treat this origin as secure</span>
-        <span class="badge">This browser only</span>
+        <span class="fix-title">将此来源视为安全</span>
+        <span class="badge">仅限此浏览器</span>
       </div>
       <ol class="steps">
         <li>
           <span class="num">1</span>
-          <span class="step-label">Open the Chrome flag</span>
+          <span class="step-label">打开 Chrome 标志设置</span>
           <span class="field"
             >chrome://flags/#unsafely-treat-insecure-origin-as-secure</span
           >
         </li>
         <li>
           <span class="num">2</span>
-          <span class="step-label">Add this origin to the list</span>
+          <span class="step-label">将此来源添加到列表</span>
           <span class="field">{origin}</span>
         </li>
         <li>
           <span class="num">3</span>
-          <span class="step-label">Relaunch Chrome</span>
+          <span class="step-label">重新启动 Chrome</span>
         </li>
       </ol>
     </section>
@@ -81,7 +80,7 @@
   <svelte:fragment slot="footer">
     <div class="footer">
       <Button variant="primary" on:click={() => modalRef.dismiss()}>
-        Continue
+        继续
       </Button>
     </div>
   </svelte:fragment>

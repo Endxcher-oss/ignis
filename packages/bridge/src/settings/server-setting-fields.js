@@ -42,7 +42,9 @@ function listField(tab, { name, desc, key, modal }) {
       let value = serverSettings.get()[key];
 
       const setLabel = (btn) =>
-        btn.setButtonText(value.length ? `Edit (${value.length})` : "Edit");
+        btn.setButtonText(
+          value.length ? `编辑（${value.length}）` : "编辑",
+        );
 
       setting.addButton((btn) => {
         setLabel(btn);

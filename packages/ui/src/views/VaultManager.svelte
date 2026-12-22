@@ -33,14 +33,14 @@
   let version = "";
 
   const menuItems = [
-    { id: "rename", label: "Rename" },
-    { id: "delete", label: "Delete", danger: true },
+    { id: "rename", label: "重命名" },
+    { id: "delete", label: "删除", danger: true },
   ];
 
   let currentVaultId = vaultService.getCurrentVaultId();
 
   $: deleteMessage = targetVault
-    ? 'Are you sure you want to delete "' + targetVault.name + '"?'
+    ? "确定要删除“" + targetVault.name + "”吗？"
     : "";
   $: filteredVaults = searchQuery
     ? vaults.filter((v) =>
@@ -124,7 +124,7 @@
       vaults = await vaultService.createVault(name);
       closeDialog();
     } catch (err) {
-      errorMessage = "Failed to create vault: " + err.message;
+      errorMessage = "创建仓库失败：" + err.message;
       activeDialog = "error";
     }
   }
@@ -148,7 +148,7 @@
         pendingReload = true;
       }
     } catch (err) {
-      errorMessage = "Failed to rename vault: " + err.message;
+      errorMessage = "重命名仓库失败：" + err.message;
       activeDialog = "error";
     }
   }
@@ -167,7 +167,7 @@
         vaultService.openVault("");
       }
     } catch (err) {
-      errorMessage = "Failed to delete vault: " + err.message;
+      errorMessage = "删除仓库失败：" + err.message;
       activeDialog = "error";
     }
   }
@@ -193,7 +193,7 @@
 </script>
 
 <Modal
-  title="Vault Manager"
+  title="仓库管理器"
   width="600px"
   bind:this={modalRef}
   on:escape={onEscape}
@@ -205,7 +205,7 @@
   </svelte:fragment>
 
   <div class="section-header">
-    <h3>Vaults</h3>
+    <h3>仓库</h3>
     <div class="search-wrapper">
       <SearchInput
         value={searchQuery}
@@ -219,9 +219,9 @@
   <div class="section-body">
     <div class="vault-list">
       {#if vaults.length === 0}
-        <div class="empty">No vaults yet. Create one below.</div>
+        <div class="empty">暂无仓库。请在下方创建一个。</div>
       {:else if filteredVaults.length === 0}
-        <div class="empty">No vaults match your search.</div>
+        <div class="empty">没有与搜索匹配的仓库。</div>
       {:else}
         {#each filteredVaults as vault (vault.id)}
           <ListItem
@@ -237,7 +237,7 @@
               <span class="vault-name">
                 {vault.name}
                 {#if vault.id === currentVaultId}
-                  <span class="active-label">(active)</span>
+                  <span class="active-label">（当前）</span>
                   <span class="active-check">&#10003;</span>
                 {/if}
               </span>
@@ -268,7 +268,7 @@
         <svelte:fragment slot="icon">
           <Plus size="1rem" />
         </svelte:fragment>
-        Create New Vault
+        新建仓库
       </Button>
     </div>
   </svelte:fragment>
@@ -276,10 +276,10 @@
 
 {#if activeDialog === "create"}
   <PromptDialog
-    title="Create Vault"
-    label="Vault Name:"
-    placeholder="My New Vault"
-    confirmText="Create Vault"
+    title="创建仓库"
+    label="仓库名称："
+    placeholder="我的新仓库"
+    confirmText="创建仓库"
     bind:value={dialogValue}
     on:confirm={onCreateConfirm}
     on:cancel={closeDialog}
@@ -295,9 +295,9 @@
 
 {#if activeDialog === "rename"}
   <PromptDialog
-    title="Rename Item"
-    label="New Name:"
-    confirmText="Save"
+    title="重命名项目"
+    label="新名称："
+    confirmText="保存"
     bind:value={dialogValue}
     on:confirm={onRenameConfirm}
     on:cancel={closeDialog}
@@ -313,10 +313,10 @@
 
 {#if activeDialog === "delete" && targetVault}
   <ConfirmDialog
-    title="Delete Confirmation"
+    title="确认删除"
     message={deleteMessage}
-    description="This action cannot be undone. All notes and linked files within this vault will be permanently removed from your system."
-    confirmText="Confirm Delete"
+    description="此操作无法撤销。该仓库中的所有笔记和链接文件都将从系统中永久删除。"
+    confirmText="确认删除"
     confirmVariant="danger"
     on:confirm={onDeleteConfirm}
     on:cancel={closeDialog}
@@ -332,7 +332,7 @@
 
 {#if activeDialog === "error"}
   <MessageDialog
-    title="Error"
+    title="错误"
     message={errorMessage}
     on:confirm={() => {
       activeDialog = null;

@@ -109,16 +109,16 @@
 
 <div class="rule-set-card">
   <div class="head">
-    <span class="name">{record.name || "Unnamed rule set"}</span>
+    <span class="name">{record.name || "未命名规则集"}</span>
     <span class="meta">
-      {patterns.length} pattern{patterns.length === 1 ? "" : "s"}
+      {patterns.length} 个模式
     </span>
 
     <div class="actions">
       <button
         class="icon-btn edit"
         type="button"
-        title="Edit rule set"
+        title="编辑规则集"
         on:click={() => dispatch("edit")}
       >
         <Pencil size={14} />
@@ -127,7 +127,7 @@
       <button
         class="icon-btn del"
         type="button"
-        title="Remove rule set"
+        title="移除规则集"
         on:click={() => dispatch("remove")}
       >
         <Trash2 size={14} />
@@ -146,7 +146,7 @@
           {/each}
 
           <button class="chip more" type="button" on:click={collapse}>
-            Show less
+            收起
           </button>
         </div>
       {:else}

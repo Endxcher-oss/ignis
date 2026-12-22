@@ -1,9 +1,9 @@
 {
   "id": "ignis-headless-sync",
-  "name": "Headless Sync",
+  "name": "无头同步",
   "version": "0.3.0",
   "minAppVersion": "1.13.0",
-  "description": "Client-side companion for server-side Obsidian Sync",
+  "description": "服务器端 Obsidian Sync 的客户端配套插件",
   "author": "Ignis",
   "isDesktopOnly": false
 }

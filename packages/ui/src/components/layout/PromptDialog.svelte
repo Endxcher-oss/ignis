@@ -7,7 +7,7 @@
   export let label = "";
   export let value = "";
   export let placeholder = "";
-  export let confirmText = "Confirm";
+  export let confirmText = "确认";
   export let width = "500px";
 
   const dispatch = createEventDispatcher();
@@ -65,7 +65,7 @@
 
   <svelte:fragment slot="footer">
     <div class="prompt-footer">
-      <Button variant="secondary" on:click={onCancel}>Cancel</Button>
+      <Button variant="secondary" on:click={onCancel}>取消</Button>
       <Button variant="primary" on:click={onConfirm}>
         <svelte:fragment slot="icon">
           <slot name="confirmIcon" />

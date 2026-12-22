@@ -6,7 +6,7 @@
   export let title = "";
   export let message = "";
   export let description = "";
-  export let confirmText = "Confirm";
+  export let confirmText = "确认";
   export let confirmVariant = "primary";
   export let width = "500px";
 
@@ -46,7 +46,7 @@
 
   <svelte:fragment slot="footer">
     <div class="confirm-footer">
-      <Button variant="secondary" on:click={onCancel}>Cancel</Button>
+      <Button variant="secondary" on:click={onCancel}>取消</Button>
       <Button variant={confirmVariant} on:click={onConfirm}>
         <svelte:fragment slot="icon">
           <slot name="confirmIcon" />

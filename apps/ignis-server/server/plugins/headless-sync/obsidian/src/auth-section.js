@@ -7,19 +7,19 @@ function accountSettingDefinition(tab, serverStatus) {
 
   if (serverStatus.authenticated) {
     return {
-      name: "Obsidian Sync account",
-      desc: `Signed in as ${serverStatus.name || "unknown"} (${serverStatus.email || "unknown"})`,
+      name: "Obsidian Sync 账户",
+      desc: `已登录为 ${serverStatus.name || "未知"}（${serverStatus.email || "未知"}）`,
       render: (setting) => {
         setting.addButton((btn) => {
-          btn.setButtonText("Disconnect");
+          btn.setButtonText("断开连接");
           btn.buttonEl.addClass("mod-destructive");
           btn.onClick(async () => {
             try {
               await api.logout();
-              new Notice("Disconnected from Headless Sync");
+              new Notice("已断开无头同步连接");
               await plugin.loadServerStatus();
             } catch (e) {
-              new Notice(`Failed to disconnect: ${e.message}`);
+              new Notice(`断开连接失败：${e.message}`);
             }
           });
         });
@@ -28,27 +28,27 @@ function accountSettingDefinition(tab, serverStatus) {
   }
 
   return {
-    name: "Obsidian Sync account",
-    desc: "Sign in to your Obsidian account to enable sync.",
+    name: "Obsidian Sync 账户",
+    desc: "登录你的 Obsidian 账户以启用同步。",
     render: (setting) => {
       const localToken = auth.getObsidianSyncToken();
 
       if (localToken) {
         setting
-          .setName("Obsidian Sync account detected")
+          .setName("检测到 Obsidian Sync 账户")
           .setDesc(`${localToken.name} (${localToken.email})`);
 
         setting.addButton((btn) => {
           btn
-            .setButtonText("Use this account for Headless Sync")
+            .setButtonText("将此账户用于无头同步")
             .setCta()
             .onClick(async () => {
               try {
                 await auth.sendTokenToServer(localToken);
-                new Notice("Connected to Headless Sync");
+                new Notice("已连接无头同步");
                 await plugin.loadServerStatus();
               } catch (e) {
-                new Notice(`Failed to connect: ${e.message}`);
+                new Notice(`连接失败：${e.message}`);
               }
             });
         });
@@ -57,12 +57,12 @@ function accountSettingDefinition(tab, serverStatus) {
       }
 
       setting.addButton((btn) => {
-        btn.setButtonText("Log in to Obsidian Sync").onClick(() => {
+        btn.setButtonText("登录 Obsidian Sync").onClick(() => {
           const triggered = auth.triggerLogin(tab.app);
 
           if (!triggered) {
             new Notice(
-              "Could not open login dialog. Try logging in from Settings > General.",
+              "无法打开登录对话框。请尝试在 设置 > 常规 中登录。",
             );
             return;
           }
@@ -71,7 +71,7 @@ function accountSettingDefinition(tab, serverStatus) {
             tab._cancelWait = null;
 
             if (token) {
-              new Notice(`Detected login: ${token.name}`);
+              new Notice(`检测到登录：${token.name}`);
               await plugin.loadServerStatus();
               tab.update();
             }

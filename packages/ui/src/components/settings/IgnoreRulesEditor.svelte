@@ -94,18 +94,18 @@
   <div class="editor">
     <div class="header">
       <div class="head-left">
-        <span class="title">Ignored paths</span>
+        <span class="title">忽略的路径</span>
 
         <div class="legend-row">
-          <LegendSwatch color="var(--text-faint)" label="excluded" />
-          <LegendSwatch color="var(--text-warning)" label="re-included" />
+          <LegendSwatch color="var(--text-faint)" label="已排除" />
+          <LegendSwatch color="var(--text-warning)" label="已重新包含" />
         </div>
       </div>
 
       <button
         class="close"
         type="button"
-        title="Close"
+        title="关闭"
         on:click={() => dispatch("close")}
       >
         <X size={16} />
@@ -114,20 +114,20 @@
 
     <div class="body">
       <div class="section-head">
-        <span class="heading">Rule sets</span>
+        <span class="heading">规则集</span>
 
         <button
           class="add-link"
           type="button"
           on:click={() => openEditor(null, -1)}
         >
-          <span class="plus">+</span> Add rule set
+          <span class="plus">+</span> 添加规则集
         </button>
       </div>
 
       <div class="scroll rules-scroll">
         {#if items.length === 0}
-          <div class="empty">No rule sets yet.</div>
+          <div class="empty">尚无规则集。</div>
         {:else}
           {#each items as item, index (index)}
             <RuleSetCard
@@ -140,11 +140,11 @@
       </div>
 
       <div class="section-head suggestions-head">
-        <span class="heading">Suggestions</span>
+        <span class="heading">建议</span>
       </div>
 
       <p class="section-desc">
-        Folders that may be problematic for the file watcher.
+        可能给文件监视器带来问题的文件夹。
       </p>
 
       {#if pending.length > 0}
@@ -154,7 +154,7 @@
           {/each}
         </div>
       {:else}
-        <div class="suggestions-empty">No problem folders found.</div>
+        <div class="suggestions-empty">未发现可能有问题的文件夹。</div>
       {/if}
     </div>
   </div>

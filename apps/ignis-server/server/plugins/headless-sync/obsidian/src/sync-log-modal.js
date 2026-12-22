@@ -27,7 +27,7 @@ class SyncLogModal extends Modal {
 
   onOpen() {
     this.modalEl.addClass("ignis-sync-log-modal");
-    this.titleEl.setText("Sync log");
+    this.titleEl.setText("同步日志");
 
     const toolbar = new Setting(this.contentEl);
 
@@ -43,25 +43,25 @@ class SyncLogModal extends Modal {
     });
 
     toolbar.addText((text) => {
-      text.setPlaceholder("Filter...").onChange((value) => {
+      text.setPlaceholder("筛选…").onChange((value) => {
         this.filter = value;
         this.renderLines();
       });
     });
 
     toolbar.addButton((btn) => {
-      btn.setButtonText("Copy sync log").onClick(async () => {
+      btn.setButtonText("复制同步日志").onClick(async () => {
         try {
           await navigator.clipboard.writeText(this.visibleLines().join("\n"));
-          new Notice("Sync log copied");
+          new Notice("已复制同步日志");
         } catch (e) {
-          new Notice(`Failed to copy sync log: ${e.message}`);
+          new Notice(`复制同步日志失败：${e.message}`);
         }
       });
     });
 
     this.logBox = this.contentEl.createEl("pre", { cls: "ignis-log-terminal" });
-    this.codeEl = this.logBox.createEl("code", { text: "Loading logs..." });
+    this.codeEl = this.logBox.createEl("code", { text: "正在加载日志…" });
 
     this.loadLogs();
   }
@@ -71,7 +71,7 @@ class SyncLogModal extends Modal {
       const logsData = await api.getLogs(this.vaultId, LOG_LIMIT);
       this.entries = logsData.logs;
     } catch (e) {
-      this.codeEl.textContent = `Failed to load logs: ${e.message}`;
+      this.codeEl.textContent = `加载日志失败：${e.message}`;
       return;
     }
 
@@ -122,14 +122,14 @@ class SyncLogModal extends Modal {
 
   renderLines() {
     if (this.entries.length === 0) {
-      this.codeEl.textContent = "No log entries yet.";
+      this.codeEl.textContent = "尚无日志条目。";
       return;
     }
 
     const lines = this.visibleLines();
 
     this.codeEl.textContent =
-      lines.length > 0 ? lines.join("\n") : "No matching log entries.";
+      lines.length > 0 ? lines.join("\n") : "没有匹配的日志条目。";
   }
 
   onClose() {

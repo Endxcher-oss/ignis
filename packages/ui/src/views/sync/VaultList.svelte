@@ -18,7 +18,7 @@
 </script>
 
 <div class="vault-list">
-  <h3 class="vault-list-heading">Your remote vaults</h3>
+  <h3 class="vault-list-heading">你的远程仓库</h3>
 
   <div class="vault-list-items">
     {#if loading}
@@ -26,7 +26,7 @@
         <div class="vault-list-spinner"></div>
       </div>
     {:else if vaults.length === 0}
-      <p class="vault-list-empty">No remote vaults found. Create one to get started.</p>
+      <p class="vault-list-empty">未找到远程仓库。创建一个即可开始。</p>
     {:else}
       {#each vaults as vault (vault.id)}
         <VaultRow {vault} on:link={onLink} />
@@ -36,7 +36,7 @@
 
   <div class="vault-list-footer">
     <Button variant="primary" disabled={loading} on:click={onCreate}>
-      Create new vault
+      新建仓库
     </Button>
   </div>
 </div>

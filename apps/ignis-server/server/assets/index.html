@@ -42,7 +42,7 @@
 <body class="theme-dark">
 <div id="ignis-status">
   <img src="favicon.png" alt=""/>
-  <div id="ignis-status-label">Loading Obsidian...</div>
+  <div id="ignis-status-label">正在加载 Obsidian…</div>
 </div>
 <script>window.__obsidianTerms = __OBSIDIAN_TERMS__;</script>
 <!-- Ignis shims: must run before any Obsidian code. -->
@@ -58,7 +58,7 @@
 
   function update() {
     if (label) {
-      label.textContent = "Loading Obsidian " + loaded + "/" + scripts.length;
+      label.textContent = "正在加载 Obsidian " + loaded + "/" + scripts.length;
     }
   }
 

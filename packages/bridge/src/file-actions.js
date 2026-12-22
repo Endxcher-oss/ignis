@@ -24,7 +24,7 @@ async function copyIgnisUrl(file) {
 
   const copied = await writeToClipboard(url);
 
-  new Notice(copied ? "Ignis URL copied" : `Ignis URL: ${url}`);
+  new Notice(copied ? "已复制 Ignis 链接" : `Ignis 链接：${url}`);
 }
 
 // navigator.clipboard needs a secure context; the execCommand path also copies on plain HTTP.
@@ -70,7 +70,7 @@ function showFilePicker(app, targetFolder = null) {
     const folder = targetFolder || app.vault.getRoot();
     const folderPath = folder.path;
 
-    new Notice(`Uploading ${files.length} file(s)...`);
+    new Notice(`正在上传 ${files.length} 个文件…`);
 
     let successCount = 0;
     let errorCount = 0;
@@ -91,11 +91,11 @@ function showFilePicker(app, targetFolder = null) {
     }
 
     if (successCount > 0) {
-      new Notice(`Uploaded ${successCount} file(s) successfully`);
+      new Notice(`成功上传 ${successCount} 个文件`);
     }
 
     if (errorCount > 0) {
-      new Notice(`Failed to upload ${errorCount} file(s)`, 5000);
+      new Notice(`上传 ${errorCount} 个文件失败`, 5000);
     }
 
     input.remove();
@@ -108,7 +108,7 @@ function showFilePicker(app, targetFolder = null) {
 function addFileMenuItems(menu, file) {
   menu.addItem((item) => {
     item
-      .setTitle("Download")
+      .setTitle("下载")
       .setIcon("download")
       .onClick(() => triggerDownload("download", file.path, file.name));
   });
@@ -117,7 +117,7 @@ function addFileMenuItems(menu, file) {
   menu.addItem((item) => {
     item
       .setSection("info.copy")
-      .setTitle("as Ignis URL")
+      .setTitle("复制为 Ignis 链接")
       .setIcon("link")
       .onClick(() => copyIgnisUrl(file));
   });
@@ -126,7 +126,7 @@ function addFileMenuItems(menu, file) {
 function addFolderMenuItems(menu, folder, app) {
   menu.addItem((item) => {
     item
-      .setTitle("Download as ZIP")
+      .setTitle("下载为 ZIP")
       .setIcon("download")
       .onClick(() =>
         triggerDownload("download-zip", folder.path, `${folder.name}.zip`),
@@ -135,7 +135,7 @@ function addFolderMenuItems(menu, folder, app) {
 
   menu.addItem((item) => {
     item
-      .setTitle("Upload file")
+      .setTitle("上传文件")
       .setIcon("upload")
       .onClick(() => showFilePicker(app, folder));
   });

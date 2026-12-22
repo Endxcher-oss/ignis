@@ -26,7 +26,7 @@ export function initWriteGiveupNotice() {
     lastNotified.set(path, now);
 
     new Notice(
-      `Ignis failed to save "${path}". Changes may be lost on reload.`,
+      `Ignis 保存“${path}”失败。重新加载后更改可能会丢失。`,
       10000,
     );
   };

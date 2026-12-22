@@ -1,11 +1,11 @@
 const KIND_OPTIONS = [
-  { kind: "all", name: "All" },
-  { kind: "upload", name: "Uploads" },
-  { kind: "download", name: "Downloads" },
-  { kind: "deletion", name: "Deletions" },
-  { kind: "conflict", name: "Conflicts" },
-  { kind: "error", name: "Errors" },
-  { kind: "status", name: "Status" },
+  { kind: "all", name: "全部" },
+  { kind: "upload", name: "上传" },
+  { kind: "download", name: "下载" },
+  { kind: "deletion", name: "删除" },
+  { kind: "conflict", name: "冲突" },
+  { kind: "error", name: "错误" },
+  { kind: "status", name: "状态" },
 ];
 
 const KIND_PREFIXES = [

@@ -1,6 +1,6 @@
 const OPEN_FILE_COMMAND = "app:open-file";
 
-const NOTICE_TEXT = "Ignis doesn't support opening files outside the vault.";
+const NOTICE_TEXT = "Ignis 不支持打开仓库之外的文件。";
 
 const TAB_BAR = ".workspace-tab-header-container";
 

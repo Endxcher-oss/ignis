@@ -15,12 +15,12 @@
     error = "";
 
     if (!name.trim()) {
-      error = "Vault name is required";
+      error = "请输入仓库名称";
       return;
     }
 
     if (encryption === "e2ee" && !password) {
-      error = "Encryption password is required for end-to-end encryption";
+      error = "端到端加密需要密码";
       return;
     }
 
@@ -40,7 +40,7 @@
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || `Request failed: ${res.status}`);
+        throw new Error(data.error || `请求失败：${res.status}`);
       }
 
       dispatch("created");
@@ -58,50 +58,50 @@
 <div class="create-form">
   <div class="form-row">
     <div class="form-label">
-      <div class="form-name">Vault name</div>
-      <div class="form-desc">Helps you remember what this vault is for</div>
+      <div class="form-name">仓库名称</div>
+      <div class="form-desc">帮助你记住这个仓库的用途</div>
     </div>
-    <input type="text" placeholder="My awesome vault" bind:value={name} />
+    <input type="text" placeholder="我的新仓库" bind:value={name} />
   </div>
 
   <div class="form-row">
     <div class="form-label">
-      <div class="form-name">Region</div>
-      <div class="form-desc">Select the server region closest to you</div>
+      <div class="form-name">区域</div>
+      <div class="form-desc">选择离你最近的服务器区域</div>
     </div>
     <select bind:value={region}>
-      <option value="">Automatic</option>
-      <option value="europe">Europe</option>
-      <option value="north-america">North America</option>
-      <option value="asia">Asia</option>
-      <option value="oceania">Oceania</option>
+      <option value="">自动</option>
+      <option value="europe">欧洲</option>
+      <option value="north-america">北美</option>
+      <option value="asia">亚洲</option>
+      <option value="oceania">大洋洲</option>
     </select>
   </div>
 
   <div class="form-row">
     <div class="form-label">
-      <div class="form-name">Encryption</div>
+      <div class="form-name">加密</div>
       <div class="form-desc">
-        End-to-end encryption requires a password you must remember.
-        <span class="form-warning">This cannot be changed later.</span>
+        端到端加密需要使用一个你必须记住的密码。
+        <span class="form-warning">之后无法更改。</span>
       </div>
     </div>
     <select bind:value={encryption}>
-      <option value="e2ee">End-to-end encryption</option>
-      <option value="standard">Standard encryption</option>
+      <option value="e2ee">端到端加密</option>
+      <option value="standard">标准加密</option>
     </select>
   </div>
 
   {#if encryption === "e2ee"}
     <div class="form-row">
       <div class="form-label">
-        <div class="form-name">Encryption password</div>
+        <div class="form-name">加密密码</div>
         <div class="form-desc">
-          <span class="form-warning">If you forget this password, any remote data will remain unusable forever.</span>
-          This does not affect your local data.
+          <span class="form-warning">如果忘记此密码，所有远程数据将永久无法解密。</span>
+          这不会影响你的本地数据。
         </div>
       </div>
-      <input type="password" placeholder="Your password" bind:value={password} />
+      <input type="password" placeholder="你的密码" bind:value={password} />
     </div>
   {/if}
 
@@ -110,9 +110,9 @@
   {/if}
 
   <div class="form-footer">
-    <Button variant="secondary" on:click={onBack}>Back</Button>
+    <Button variant="secondary" on:click={onBack}>返回</Button>
     <Button variant="primary" disabled={creating} on:click={onSubmit}>
-      {creating ? "Creating..." : "Create"}
+      {creating ? "创建中…" : "创建"}
     </Button>
   </div>
 </div>

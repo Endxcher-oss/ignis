@@ -30,10 +30,10 @@
 
   function describeCount(count) {
     if (count === 0) {
-      return "No folders excluded";
+      return "未排除任何文件夹";
     }
 
-    return `${count} folder${count === 1 ? "" : "s"} excluded`;
+    return `已排除 ${count} 个文件夹`;
   }
 
   function flattenTree(nodes, visiblePathSet, expandedPaths, forceOpen) {
@@ -143,14 +143,14 @@
   <div class="editor">
     <div class="header">
       <div class="head-left">
-        <span class="title">Excluded folders</span>
+        <span class="title">排除的文件夹</span>
         <span class="count">{summary}</span>
       </div>
 
       <button
         class="close"
         type="button"
-        title="Close"
+        title="关闭"
         on:click={() => dispatch("close")}
       >
         <X size={16} />
@@ -161,14 +161,14 @@
       <input
         class="text-input filter"
         type="text"
-        placeholder="Filter folders"
+        placeholder="筛选文件夹"
         bind:value={filter}
       />
 
       <div class="scroll tree-scroll">
         {#if rows.length === 0}
           <div class="empty">
-            {isFiltering ? "No folders match." : "This vault has no folders."}
+            {isFiltering ? "没有匹配的文件夹。" : "此仓库没有文件夹。"}
           </div>
         {:else}
           {#each rows as row (row.path)}
@@ -180,7 +180,7 @@
                   <button
                     class="chevron"
                     type="button"
-                    title={row.open ? "Collapse" : "Expand"}
+                    title={row.open ? "折叠" : "展开"}
                     on:click={() => toggleOpen(row.path)}
                   >
                     {#if row.open}
@@ -208,12 +208,12 @@
       </div>
 
       <div class="section-head">
-        <span class="heading">Not in vault</span>
+        <span class="heading">不在仓库中</span>
       </div>
 
       <div class="extras">
         {#if extras.length === 0}
-          <div class="empty">None</div>
+          <div class="empty">无</div>
         {:else}
           <div class="extras-list">
             {#each extras as path (path)}
@@ -223,7 +223,7 @@
                 <button
                   class="trash"
                   type="button"
-                  title="Remove"
+                  title="移除"
                   on:click={() => commit(withoutExcluded(current, path))}
                 >
                   <Trash2 size={14} />
@@ -237,7 +237,7 @@
           <input
             class="text-input mono"
             type="text"
-            placeholder="folder/subfolder"
+            placeholder="文件夹/子文件夹"
             bind:value={draft}
             on:keydown={onDraftKeydown}
           />
@@ -248,7 +248,7 @@
             disabled={normalize(draft) === ""}
             on:click={addDraft}
           >
-            Add
+            添加
           </button>
         </div>
       </div>

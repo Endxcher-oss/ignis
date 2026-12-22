@@ -3,7 +3,7 @@ import { FuzzySuggestModal } from "obsidian";
 class WorkspacePickerModal extends FuzzySuggestModal {
   constructor(app) {
     super(app);
-    this.setPlaceholder("Open workspace in new tab");
+    this.setPlaceholder("在新标签页中打开工作区");
   }
 
   getItems() {

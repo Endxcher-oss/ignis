@@ -1,9 +1,9 @@
 import { Notice } from "obsidian";
 
 const STATUS_LABELS = {
-  open: "Connected",
-  connecting: "Connecting...",
-  closed: "Disconnected",
+  open: "已连接",
+  connecting: "连接中…",
+  closed: "已断开",
 };
 
 const STATUS_DOT_CLASSES = {
@@ -36,13 +36,15 @@ function initStatusBar(plugin) {
 
     dot.className = `ignis-statusbar-dot ${connClass}${pending ? " ignis-statusbar-writes-pending" : ""}`;
 
-    let label = `Server: ${STATUS_LABELS[connState] || STATUS_LABELS.closed}`;
+    let label = `服务器：${STATUS_LABELS[connState] || STATUS_LABELS.closed}`;
 
     if (pending && writes) {
       const { retrying } = writes.getDetail();
 
       label +=
-        retrying > 0 ? ` · Writes: ${retrying} retrying` : " · Writes: pending";
+        retrying > 0
+          ? ` · 写入：${retrying} 个正在重试`
+          : " · 写入：等待中";
     }
 
     item.setAttribute("aria-label", label);
@@ -63,14 +65,14 @@ function initStatusBar(plugin) {
     const frag = document.createDocumentFragment();
 
     const text = document.createElement("div");
-    text.textContent = `Ignis: ${count} change${count === 1 ? "" : "s"} could not be saved after repeated retries.`;
+    text.textContent = `Ignis：${count} 项更改在多次重试后仍无法保存。`;
     frag.appendChild(text);
 
     const actions = document.createElement("div");
     actions.className = "ignis-write-failure-actions";
 
     const retry = document.createElement("button");
-    retry.textContent = "Retry";
+    retry.textContent = "重试";
     retry.addEventListener("click", () => {
       writes.retryAll();
 
@@ -80,7 +82,7 @@ function initStatusBar(plugin) {
     });
 
     const reload = document.createElement("button");
-    reload.textContent = "Reload";
+    reload.textContent = "重新加载";
     reload.addEventListener("click", () => window.location.reload());
 
     actions.appendChild(retry);

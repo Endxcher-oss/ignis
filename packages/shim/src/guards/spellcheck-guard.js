@@ -26,7 +26,7 @@ function copyLink(url) {
   const a = document.createElement("a");
   a.textContent = url;
   a.href = "#";
-  a.setAttribute("aria-label", "Copy " + url);
+  a.setAttribute("aria-label", "复制 " + url);
   a.style.color = "inherit";
   a.style.textDecoration = "underline";
   a.style.cursor = "pointer";
@@ -35,8 +35,8 @@ function copyLink(url) {
     e.preventDefault();
 
     copyText(url).then(
-      () => flash(a, url, "Copied"),
-      () => flash(a, url, "Copy failed"),
+      () => flash(a, url, "已复制"),
+      () => flash(a, url, "复制失败"),
     );
   });
 
@@ -49,17 +49,17 @@ function renderNotice(desc) {
   desc.textContent = "";
   desc.style.color = "var(--text-error)";
   desc.appendChild(
-    document.createTextNode("Ignis can't set browser spellchecker languages. "),
+    document.createTextNode("Ignis 无法设置浏览器拼写检查语言。"),
   );
 
   if (url) {
-    desc.appendChild(document.createTextNode("Please use "));
+    desc.appendChild(document.createTextNode("请前往 "));
     desc.appendChild(copyLink(url));
-    desc.appendChild(document.createTextNode(" (click to copy)."));
+    desc.appendChild(document.createTextNode("（点击复制）。"));
   } else {
     desc.appendChild(
       document.createTextNode(
-        "Please enable spellcheck in your system settings.",
+        "请在系统设置中启用拼写检查。",
       ),
     );
   }
@@ -67,7 +67,7 @@ function renderNotice(desc) {
 
 function apply() {
   document.querySelectorAll(".setting-item-name").forEach((nameEl) => {
-    if (!/spellcheck languages/i.test(nameEl.textContent)) {
+    if (!/spellcheck languages|拼写检查语言/i.test(nameEl.textContent)) {
       return;
     }
 

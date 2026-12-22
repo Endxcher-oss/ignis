@@ -10,15 +10,15 @@ function noticeText({ code, host }) {
   switch (code) {
     case "private-host":
     case "private-resolve":
-      return `Ignis blocked a connection to ${host} (private address).`;
+      return `Ignis 已阻止连接到 ${host}（私有地址）。`;
     case "dns":
-      return `Ignis could not resolve ${host}.`;
+      return `Ignis 无法解析 ${host}。`;
     case "allowlist":
-      return `Ignis blocked ${host}: not in the proxy host allowlist.`;
+      return `Ignis 已阻止 ${host}：该主机不在代理主机允许列表中。`;
     case "disabled":
-      return "Ignis blocked a connection: proxy access is disabled.";
+      return "Ignis 已阻止连接：代理访问已禁用。";
     default:
-      return "Ignis blocked a connection.";
+      return "Ignis 已阻止连接。";
   }
 }
 
@@ -32,66 +32,66 @@ class ProxyBlockModal extends Modal {
     const { contentEl } = this;
     const { code, host, address } = this.detail;
 
-    this.setTitle("Connection blocked");
+    this.setTitle("连接已阻止");
     contentEl.addClass("ignis-block-modal");
 
     if (code === "private-host" || code === "private-resolve") {
       const intro = contentEl.createEl("p");
       intro.appendText(
-        "Ignis relays plugin requests through the server, which blocks private addresses unless they are explicitly allowed. ",
+        "Ignis 通过服务器转发插件请求，服务器会阻止私有地址，除非明确允许。",
       );
       intro.createEl("code", { text: host });
       intro.appendText(
         code === "private-resolve"
-          ? " resolves to the private address "
-          : " is a private address.",
+          ? " 解析到私有地址 "
+          : " 是私有地址。",
       );
 
       if (code === "private-resolve") {
         intro.createEl("code", { text: address });
-        intro.appendText(".");
+        intro.appendText("。");
       }
 
-      intro.appendText(" Allow it in one of two ways:");
+      intro.appendText(" 可通过以下任一方式允许它：");
 
       const list = contentEl.createEl("ul");
 
       const envItem = list.createEl("li");
-      envItem.appendText("Set the ");
+      envItem.appendText("在服务器上设置 ");
       envItem.createEl("code", { text: "PROXY_ALLOW_PRIVATE_HOSTS" });
-      envItem.appendText(" environment variable on the server to include ");
+      envItem.appendText(" 环境变量，包含 ");
       envItem.createEl("code", { text: address || host });
-      envItem.appendText(".");
+      envItem.appendText("。");
 
       const directItem = list.createEl("li");
-      directItem.appendText("Add ");
+      directItem.appendText("将 ");
       directItem.createEl("code", { text: host });
       directItem.appendText(
-        " to direct-fetch hosts (Settings > Ignis > General > Security), so the browser connects to it directly. The target must allow cross-origin requests (CORS).",
+        " 添加到“直接获取主机”（设置 > Ignis > 常规 > 安全），让浏览器直接连接它。目标必须允许跨域请求（CORS）。",
       );
 
       const docs = contentEl.createEl("p");
       docs.createEl("a", {
-        text: "Docs: sync connectivity",
+        text: "文档：同步连接",
         href: DOCS_URL,
         attr: { target: "_blank", rel: "noopener noreferrer" },
       });
     } else if (code === "dns") {
       contentEl.createEl("p", {
-        text: `The server could not resolve ${host}. Check the hostname, or use an IP address instead. The name must resolve on the Ignis server.`,
+        text: `服务器无法解析 ${host}。请检查主机名，或改用 IP 地址。该名称必须在 Ignis 服务器上可解析。`,
       });
     } else if (code === "allowlist") {
       contentEl.createEl("p", {
-        text: `Proxy access is restricted to an allowlist, and ${host} is not on it. Add it under Settings > Ignis > General > Security > Proxy host allowlist.`,
+        text: `代理访问仅限允许列表中的主机，而 ${host} 不在其中。请在 设置 > Ignis > 常规 > 安全 > 代理主机允许列表 中添加它。`,
       });
     } else if (code === "disabled") {
       contentEl.createEl("p", {
-        text: "Proxy access is disabled under Settings > Ignis > General > Security. Cross-origin plugin requests are blocked while it is disabled.",
+        text: "代理访问已在 设置 > Ignis > 常规 > 安全 中禁用。禁用期间，跨源插件请求会被阻止。",
       });
     } else {
       // fallback to server error if unknown code.
       contentEl.createEl("p", {
-        text: this.detail.message || "Ignis blocked the connection.",
+        text: this.detail.message || "Ignis 已阻止该连接。",
       });
     }
   }
@@ -109,7 +109,7 @@ export function initProxyBlockNotice(app) {
     frag.appendChild(document.createTextNode(noticeText(detail) + " "));
 
     const details = document.createElement("button");
-    details.textContent = "Details";
+    details.textContent = "详情";
     details.addEventListener("click", () => {
       new ProxyBlockModal(app, detail).open();
     });

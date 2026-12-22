@@ -24,7 +24,7 @@ function showMessageDialog(title, message) {
   });
 }
 
-function showConfirmDialog(title, message, description, confirmText = "OK") {
+function showConfirmDialog(title, message, description, confirmText = "确定") {
   return new Promise((resolve) => {
     const dialog = new window.IgnisUI.ConfirmDialog({
       target: document.body,
@@ -48,7 +48,7 @@ function showPromptDialog(
   label,
   placeholder = "",
   value = "",
-  confirmText = "OK",
+  confirmText = "确定",
 ) {
   return new Promise((resolve) => {
     const dialog = new window.IgnisUI.PromptDialog({

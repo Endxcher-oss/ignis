@@ -39,7 +39,7 @@ function initSaveNotice() {
   function message() {
     const { retrying } = writes.getDetail();
 
-    return retrying > 0 ? `Saving... (${retrying} retrying)` : "Saving...";
+    return retrying > 0 ? `正在保存…（${retrying} 个正在重试）` : "正在保存…";
   }
 
   function beginEpisode() {
@@ -82,7 +82,7 @@ function initSaveNotice() {
       return;
     }
 
-    n.setMessage("Saved");
+    n.setMessage("已保存");
     n.setAutoHide(SAVED_HIDE_MS);
     savedNotice = n;
   }

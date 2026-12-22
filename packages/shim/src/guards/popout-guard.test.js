@@ -314,7 +314,7 @@ describe("installPopoutOverrides", () => {
     workspace.openPopout();
 
     expect(obsidian.notices).toEqual([
-      "Pop-out windows aren't available in the browser.",
+      "浏览器中不支持弹出窗口。",
     ]);
   });
 });

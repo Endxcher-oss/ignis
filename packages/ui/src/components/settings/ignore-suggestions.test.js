@@ -15,7 +15,7 @@ describe("suggestionRows", () => {
     expect(rows).toEqual([
       {
         name: "icons",
-        desc: "800 files in My Vault",
+        desc: "My Vault 中有 800 个文件",
         values: [".obsidian/plugins/icons/icons"],
         covered: false,
       },
@@ -34,7 +34,9 @@ describe("suggestionRows", () => {
     ]);
 
     expect(rows).toHaveLength(1);
-    expect(rows[0].desc).toBe("800 files in My Vault, 620 in Work");
+    expect(rows[0].desc).toBe(
+      "My Vault 中有 800 个文件，Work 中有 620 个",
+    );
   });
 
   it("keeps plugins whose patterns differ apart", () => {

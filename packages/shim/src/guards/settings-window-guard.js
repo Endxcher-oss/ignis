@@ -6,7 +6,7 @@ function notifyRefused() {
   const Notice = window.__ignis?.obsidian?.Notice;
 
   if (Notice) {
-    new Notice("Settings can't open in a separate window in the browser.");
+    new Notice("浏览器中无法在单独窗口中打开设置。");
   }
 }
 

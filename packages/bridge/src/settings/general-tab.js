@@ -8,7 +8,7 @@ import { messageDefinition, blockDefinition } from "./settings-ui.js";
 const GITHUB_URL = "https://github.com/Nystik-gh/ignis";
 
 const TEXT_LINKS = [
-  { text: "Docs", href: "https://ignis.thiefling.com/docs/" },
+  { text: "文档", href: "https://ignis.thiefling.com/docs/" },
 ];
 
 const ICON_LINKS = [
@@ -30,7 +30,7 @@ const ICON_LINKS = [
 ];
 
 function getVersion() {
-  return window.__ignis?.version || "unknown";
+  return window.__ignis?.version || "未知";
 }
 
 function settingDefinitions(tab) {
@@ -92,7 +92,7 @@ function addHeader(containerEl) {
   const info = header.createDiv("ignis-header-info");
   info.createEl("div", { text: "Ignis", cls: "ignis-header-title" });
   info.createEl("div", {
-    text: "Obsidian server bridge",
+    text: "Obsidian 服务器桥接",
     cls: "ignis-header-subtitle",
   });
 
@@ -100,12 +100,12 @@ function addHeader(containerEl) {
 
   const versionCol = right.createDiv("ignis-header-version-col");
   versionCol.createEl("span", {
-    text: `Version ${version}`,
+    text: `版本 ${version}`,
     cls: "ignis-header-version",
   });
 
   const updateIndicator = versionCol.createEl("a", {
-    text: "Checking...",
+    text: "检查中…",
     cls: "ignis-update-indicator",
     attr: { target: "_blank", rel: "noopener noreferrer" },
   });
@@ -123,11 +123,11 @@ function addHeader(containerEl) {
 
   checkForUpdate(version).then((latest) => {
     if (latest) {
-      updateIndicator.textContent = `v${latest.version} available`;
+      updateIndicator.textContent = `有新版本 v${latest.version}`;
       updateIndicator.addClass("ignis-update-available");
       updateIndicator.href = latest.url;
     } else {
-      updateIndicator.textContent = "Up to date";
+      updateIndicator.textContent = "已是最新";
     }
   });
 }
@@ -143,26 +143,26 @@ function addInsecureContextCallout(containerEl) {
 
   const text = callout.createDiv("ignis-insecure-callout-text");
   text.createEl("div", {
-    text: "Insecure connection",
+    text: "不安全连接",
     cls: "ignis-insecure-callout-title",
   });
 
   const body = text.createEl("div", { cls: "ignis-insecure-callout-body" });
   body.appendText(
-    "The browser disables some APIs on insecure pages, so parts of Obsidian do not work here. ",
+    "浏览器会在不安全页面上禁用某些 API，因此 Obsidian 的部分功能在此无法使用。",
   );
   body.createEl("a", {
-    text: "Serving Ignis over HTTPS",
+    text: "通过 HTTPS 提供 Ignis",
     href: REMOTE_ACCESS_DOCS_URL,
     attr: { target: "_blank", rel: "noopener noreferrer" },
   });
-  body.appendText(" restores them.");
+  body.appendText(" 即可恢复这些功能。");
 }
 
 const STATUS_LABELS = {
-  open: "Connected",
-  connecting: "Connecting...",
-  closed: "Disconnected",
+  open: "已连接",
+  connecting: "连接中…",
+  closed: "已断开",
 };
 
 const STATUS_DOT_CLASSES = {
@@ -173,7 +173,7 @@ const STATUS_DOT_CLASSES = {
 
 function serverStatusDefinition() {
   return {
-    name: "Server status",
+    name: "服务器状态",
     render: (setting) => {
       const ws = window.__ignis.ws;
 
@@ -210,8 +210,8 @@ function serverSettingsGroups(tab) {
         items: [
           messageDefinition(
             serverSettings.loadFailed()
-              ? "Failed to load server settings."
-              : "Loading server settings...",
+              ? "加载服务器设置失败。"
+              : "正在加载服务器设置…",
           ),
         ],
       },
@@ -221,30 +221,30 @@ function serverSettingsGroups(tab) {
   return [
     {
       type: "group",
-      heading: "Appearance",
+      heading: "外观",
       items: [tabTitleField()],
     },
     {
       type: "group",
-      heading: "Caching",
+      heading: "缓存",
       items: [
         numberField({
-          name: "Content cache (MB)",
-          desc: "Browser cache of file content. Applies after reload.",
+          name: "内容缓存（MB）",
+          desc: "文件内容的浏览器缓存。重新加载后生效。",
           key: "contentCacheBytes",
           fromStored: (bytes) => Math.round(bytes / MB),
           toStored: (n) => n * MB,
         }),
         numberField({
-          name: "Input cache (MB)",
-          desc: "Cache for files picked for import. Applies after reload.",
+          name: "输入缓存（MB）",
+          desc: "为导入而选择的文件的缓存。重新加载后生效。",
           key: "inputCacheBytes",
           fromStored: (bytes) => Math.round(bytes / MB),
           toStored: (n) => n * MB,
         }),
         numberField({
-          name: "Input cache TTL (minutes)",
-          desc: "How long picked files stay cached. Applies after reload.",
+          name: "输入缓存保留时间（分钟）",
+          desc: "所选文件的缓存保留时长。重新加载后生效。",
           key: "inputCacheTtlMs",
           fromStored: (ms) => Math.round(ms / MINUTE),
           toStored: (n) => n * MINUTE,
@@ -253,34 +253,34 @@ function serverSettingsGroups(tab) {
     },
     {
       type: "group",
-      heading: "Security",
+      heading: "安全",
       items: [
         numberField({
-          name: "Max request body (MB)",
-          desc: "Largest request the server accepts.",
+          name: "最大请求体（MB）",
+          desc: "服务器接受的最大请求大小。",
           key: "maxBodyBytes",
           fromStored: (bytes) => Math.round(bytes / MB),
           toStored: (n) => n * MB,
         }),
         ...proxyAccessFields(tab),
         listField(tab, {
-          name: "Direct-fetch hosts",
-          desc: "Hosts the browser fetches directly, bypassing the proxy. Only for hosts that allow cross-origin browser requests (CORS); everything else goes through the proxy. Applies after reload.",
+          name: "直接获取主机",
+          desc: "浏览器直接获取（绕过代理）的主机。仅适用于允许跨域浏览器请求（CORS）的主机；其他所有请求都通过代理。重新加载后生效。",
           key: "directFetchHosts",
           modal: {
             placeholder: "api.example.com",
-            emptyNote: "No hosts yet.",
+            emptyNote: "暂无主机。",
           },
         }),
       ],
     },
     {
       type: "group",
-      heading: "Advanced",
+      heading: "高级",
       items: [
         numberField({
-          name: "Write coalesce window (ms)",
-          desc: "Debounce window for rapid writes on slow filesystems. 0 disables. Maximum 60000.",
+          name: "写入合并窗口（毫秒）",
+          desc: "在较慢的文件系统上快速写入的防抖窗口。0 表示禁用。最大 60000。",
           key: "writeCoalesceMs",
           fromStored: (n) => n,
           toStored: (n) => n,
@@ -293,13 +293,13 @@ function serverSettingsGroups(tab) {
 
 function tabTitleField() {
   return {
-    name: "Browser tab title",
-    desc: "Format used for the title of the webpage.",
+    name: "浏览器标签页标题",
+    desc: "网页标题的格式。",
     render: (setting) => {
       setting.addDropdown((dd) => {
-        dd.addOption("note-vault", "Note and vault name");
-        dd.addOption("vault", "Vault name");
-        dd.addOption("note", "Note name");
+        dd.addOption("note-vault", "笔记名和仓库名");
+        dd.addOption("vault", "仓库名");
+        dd.addOption("note", "笔记名");
         dd.setValue(savedFormat());
 
         dd.onChange(async (value) => {
@@ -321,13 +321,13 @@ function getProxyMode() {
 // Proxy access mode plus the allowlist row, which only shows in "allowlist" mode.
 function proxyAccessFields(tab) {
   const accessField = {
-    name: "Proxy access",
-    desc: "Which external hosts Obsidian may reach through the server's CORS proxy.",
+    name: "代理访问",
+    desc: "Obsidian 可以通过服务器 CORS 代理访问哪些外部主机。",
     render: (setting) => {
       setting.addDropdown((dd) => {
-        dd.addOption("any", "Any public host");
-        dd.addOption("allowlist", "Allowlist only");
-        dd.addOption("disabled", "Disabled");
+        dd.addOption("any", "任意公网主机");
+        dd.addOption("allowlist", "仅允许列表中的主机");
+        dd.addOption("disabled", "已禁用");
         dd.setValue(getProxyMode());
 
         dd.onChange(async (value) => {
@@ -339,21 +339,21 @@ function proxyAccessFields(tab) {
   };
 
   const allowlistField = listField(tab, {
-    name: "Proxy host allowlist",
-    desc: "Hostnames the proxy may reach, matched exactly.",
+    name: "代理主机允许列表",
+    desc: "代理可以访问的主机名，需精确匹配。",
     key: "proxyAllowlist",
     modal: {
       placeholder: "api.example.com",
-      emptyNote: "No hosts yet.",
+      emptyNote: "暂无主机。",
       recommended: {
-        note: "Restricting the proxy stops Obsidian's plugin and theme browser and updates from working unless their hosts are allowed.",
+        note: "限制代理后，除非允许相关主机，否则 Obsidian 的插件和主题浏览器及更新功能将无法工作。",
         hosts: [
           "releases.obsidian.md",
           "github.com",
           "api.github.com",
           "raw.githubusercontent.com",
         ],
-        buttonText: "Add recommended hosts",
+        buttonText: "添加推荐主机",
       },
     },
   });
@@ -366,13 +366,13 @@ function proxyAccessFields(tab) {
 
 function ignoreRulesField() {
   return {
-    name: "Ignored paths",
+    name: "忽略的路径",
     desc: createFragment((frag) => {
       frag.appendText(
-        "Rules for paths to ignore when watching for file changes. Ignored paths still appear in the vault and can be manually refreshed. Uses gitignore patterns ",
+        "用于在监视文件变更时忽略路径的规则。被忽略的路径仍会出现在仓库中，也可以手动刷新。使用 gitignore 模式，",
       );
       frag.createEl("a", {
-        text: "Learn more",
+        text: "了解更多",
         href: "https://ignis.thiefling.com/docs/performance/#ignored-paths",
         attr: { target: "_blank", rel: "noopener noreferrer" },
       });
@@ -382,7 +382,9 @@ function ignoreRulesField() {
       let rules = current.ignoreRules;
 
       const setLabel = (btn) =>
-        btn.setButtonText(rules.length ? `Edit (${rules.length})` : "Edit");
+        btn.setButtonText(
+          rules.length ? `编辑（${rules.length}）` : "编辑",
+        );
 
       setting.addButton((btn) => {
         setLabel(btn);

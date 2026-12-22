@@ -28,7 +28,7 @@
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || `Request failed: ${res.status}`);
+        throw new Error(data.error || `请求失败：${res.status}`);
       }
 
       const data = await res.json();
@@ -60,7 +60,7 @@
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || `Request failed: ${res.status}`);
+        throw new Error(data.error || `请求失败：${res.status}`);
       }
 
       if (onSuccess) {
@@ -84,7 +84,7 @@
 </script>
 
 <Modal
-  title={view === "list" ? "Set up Headless Sync" : "Create new remote vault"}
+  title={view === "list" ? "设置无头同步" : "创建新的远程仓库"}
   width="550px"
   bind:this={modalRef}
   on:close={onClose}
@@ -93,20 +93,20 @@
   <div class="sync-setup-body">
     {#if view === "list"}
       <p class="sync-setup-desc">
-        Link this vault to an Obsidian Sync remote vault for server-side synchronization.
+        将此仓库链接到 Obsidian Sync 远程仓库，以便在服务器端进行同步。
       </p>
 
       {#if error}
         <div class="sync-setup-error">
-          <p>Failed to load remote vaults: {error}</p>
-          <button class="retry-btn" on:click={fetchVaults}>Retry</button>
+          <p>加载远程仓库失败：{error}</p>
+          <button class="retry-btn" on:click={fetchVaults}>重试</button>
         </div>
       {:else}
         <VaultList {vaults} {loading} on:link={onLink} on:create={() => (view = "create")} />
       {/if}
     {:else}
       <p class="sync-setup-desc">
-        Create a new remote vault on Obsidian Sync.
+        在 Obsidian Sync 上创建新的远程仓库。
       </p>
 
       <CreateVaultForm on:created={onCreated} on:back={() => (view = "list")} />

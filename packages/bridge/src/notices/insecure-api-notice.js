@@ -5,11 +5,11 @@ const INSECURE_API_EVENT = "ignis:insecure-api";
 
 const MESSAGES = {
   crypto:
-    "Cryptography is disabled on insecure connections. Serve Ignis over HTTPS to enable it.",
+    "在不安全的连接上已禁用加密功能。请通过 HTTPS 提供 Ignis 以启用该功能。",
   clipboard:
-    "Clipboard access is limited on insecure connections. Keyboard shortcuts still work. Serve Ignis over HTTPS for full clipboard support.",
+    "在不安全的连接上剪贴板访问受限。键盘快捷键仍可使用。请通过 HTTPS 提供 Ignis 以获得完整的剪贴板支持。",
   other:
-    "This feature is disabled on insecure connections. Serve Ignis over HTTPS to enable it.",
+    "在不安全的连接上此功能已禁用。请通过 HTTPS 提供 Ignis 以启用。",
 };
 
 function categorize(api) {

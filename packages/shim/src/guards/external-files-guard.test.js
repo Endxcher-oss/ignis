@@ -99,7 +99,7 @@ describe("installExternalFilesOverrides", () => {
     app.commands.findCommand("app:open-file").callback();
 
     expect(obsidian.notices).toEqual([
-      "Ignis doesn't support opening files outside the vault.",
+      "Ignis 不支持打开仓库之外的文件。",
     ]);
   });
 
@@ -133,7 +133,7 @@ describe("installExternalFilesOverrides", () => {
     }
 
     expect(obsidian.notices).toEqual([
-      "Ignis doesn't support opening files outside the vault.",
+      "Ignis 不支持打开仓库之外的文件。",
     ]);
   });
 

@@ -24,7 +24,7 @@
     <span class="meta">{row.desc}</span>
 
     <button class="add" type="button" on:click={() => dispatch("add")}>
-      + Add
+      + 添加
     </button>
   </div>
 
@@ -36,7 +36,7 @@
         </div>
       {/each}
 
-      <button class="toggle" type="button" on:click={toggle}>Show less</button>
+      <button class="toggle" type="button" on:click={toggle}>收起</button>
     {:else}
       <div
         class="line"
@@ -48,7 +48,7 @@
 
       {#if extraCount > 0}
         <button class="toggle" type="button" on:click={toggle}>
-          +{extraCount} more
+          还有 {extraCount} 个
         </button>
       {/if}
     {/if}

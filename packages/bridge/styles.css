@@ -314,7 +314,7 @@
 }
 
 .ignis-loading::after {
-  content: "Loading\2026";
+  content: "加载中…";
   position: absolute;
   top: 8px;
   left: 50%;

@@ -8,8 +8,8 @@ function settingDefinitions() {
       type: "group",
       items: [
         messageDefinition(
-          "Settings for the currently active vault. " +
-            "These settings are not stored in the vault itself, unlike Obsidian's native settings; they apply to all browsers and devices that open this vault.",
+          "当前活动仓库的设置。" +
+            "与 Obsidian 原生设置不同，这些设置不存储在仓库本身中；它们会应用于打开此仓库的所有浏览器和设备。",
         ),
       ],
     },
@@ -21,8 +21,8 @@ function vaultSettingDefinition() {
   if (!serverSettings.get()) {
     return messageDefinition(
       serverSettings.loadFailed()
-        ? "Failed to load server settings."
-        : "Loading server settings...",
+        ? "加载服务器设置失败。"
+        : "正在加载服务器设置…",
     );
   }
 
@@ -35,8 +35,8 @@ function getTrustedVaults() {
 
 function trustDefinition() {
   return {
-    name: "Always trust plugins for this vault",
-    desc: "Enable community plugins for this vault in every browser that opens it, so the restricted-mode prompt does not appear on a new device or after clearing site data.",
+    name: "始终信任此仓库的插件",
+    desc: "在打开此仓库的所有浏览器中都启用社区插件，这样在新设备上或清除站点数据后不会出现受限模式提示。",
     render: (setting) => {
       const vaultId = vaultService.getCurrentVaultId();
 

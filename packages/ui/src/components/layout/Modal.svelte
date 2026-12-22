@@ -48,7 +48,7 @@
         <slot name="icon" />
         <span class="header-title">{title}</span>
       </div>
-      <button class="close-btn" on:click={close} title="Close">
+      <button class="close-btn" on:click={close} title="关闭">
         <X size="1.125rem" />
       </button>
     </div>

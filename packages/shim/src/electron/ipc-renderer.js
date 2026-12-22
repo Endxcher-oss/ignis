@@ -116,7 +116,7 @@ const syncHandlers = {
 
     if (!vault && id) {
       if (!vaultService.createVaultSync(id)) {
-        return "Failed to create vault";
+        return "创建仓库失败";
       }
     }
 
@@ -132,7 +132,7 @@ const syncHandlers = {
   },
 
   "vault-move": (oldPath, newPath) => {
-    return "Moving vaults is not supported in the web version";
+    return "网页版不支持移动仓库";
   },
 
   "vault-message": () => null,

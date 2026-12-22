@@ -17,10 +17,10 @@ module.exports = class extends obsidian.Plugin {
 
 const EXTRACTOR_MANIFEST = {
   id: EXTRACTOR_ID,
-  name: "Ignis Obsidian Module Extractor",
+  name: "Ignis Obsidian 模块提取器",
   version: "0.0.0",
   minAppVersion: "1.0.0",
-  description: "Internal: captures the obsidian module for virtual plugins.",
+  description: "内部用途：为虚拟插件捕获 obsidian 模块。",
   author: "ignis",
   authorUrl: "",
   isDesktopOnly: false,
@@ -199,12 +199,12 @@ function notice(text) {
 
 export function reportLoadFailure(id, e) {
   console.error(`[ignis] virtual plugin load failed: ${id}`, e);
-  notice(`Failed to load plugin '${id}': ${e.message}`);
+  notice(`加载插件“${id}”失败：${e.message}`);
 }
 
 export function reportUnloadFailure(id, e) {
   console.warn(`[ignis] virtual plugin unload failed: ${id}`, e);
-  notice(`Failed to unload plugin '${id}': ${e.message}`);
+  notice(`卸载插件“${id}”失败：${e.message}`);
 }
 
 export function watchPluginToggles(wsClient) {

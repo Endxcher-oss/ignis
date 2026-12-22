@@ -4,7 +4,7 @@
   import Button from "../input/Button.svelte";
   import { CircleAlert } from "lucide-svelte";
 
-  export let title = "Message";
+  export let title = "消息";
   export let message = "";
   export let width = "500px";
 
@@ -43,7 +43,7 @@
 
   <svelte:fragment slot="footer">
     <div class="message-footer">
-      <Button variant="primary" on:click={onConfirm}>OK</Button>
+      <Button variant="primary" on:click={onConfirm}>确定</Button>
     </div>
   </svelte:fragment>
 </Modal>

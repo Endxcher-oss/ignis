@@ -52,22 +52,22 @@ function readSyncConfig(vaultState) {
 
 function describeExcludedFolders(count) {
   if (count === 0) {
-    return "No folders excluded";
+    return "未排除任何文件夹";
   }
 
-  return count === 1 ? "1 folder excluded" : `${count} folders excluded`;
+  return count === 1 ? "已排除 1 个文件夹" : `已排除 ${count} 个文件夹`;
 }
 
 function describeSyncStatus(vaultState) {
   if (vaultState.status === "running") {
-    return "Sync is running";
+    return "同步正在运行";
   }
 
   if (vaultState.status === "error") {
-    return `Error: ${vaultState.error}`;
+    return `错误：${vaultState.error}`;
   }
 
-  return "Sync is stopped";
+  return "同步已停止";
 }
 
 class HeadlessSyncSettingTab extends PluginSettingTab {
@@ -120,15 +120,15 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
 
   coreSyncWarningDefinition() {
     return {
-      name: "Obsidian Sync is active",
+      name: "Obsidian Sync 已启用",
       render: (setting) => {
         setting.descEl.createEl("span", {
-          text: "Headless Sync cannot run alongside Obsidian's built-in sync to avoid conflicts. Disable Obsidian Sync in Core Plugins to use Headless Sync instead.",
+          text: "为避免冲突，无头同步无法与 Obsidian 的内置同步同时运行。如需使用无头同步，请在“核心插件”中禁用 Obsidian Sync。",
           cls: "mod-warning",
         });
 
         setting.addButton((btn) => {
-          btn.setButtonText("Open Core Plugins").onClick(() => {
+          btn.setButtonText("打开核心插件").onClick(() => {
             this.app.setting.openTabById("plugins");
           });
         });
@@ -153,17 +153,17 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
 
     if (serverStatusFailed) {
       return warningDefinition(
-        "Failed to connect to Headless Sync server plugin.",
+        "无法连接到无头同步服务器插件。",
       );
     }
 
     if (!serverStatus) {
-      return { name: "Obsidian Sync account", render: () => {} };
+      return { name: "Obsidian Sync 账户", render: () => {} };
     }
 
     if (!serverStatus.installed) {
       return warningDefinition(
-        "obsidian-headless (ob CLI) is not installed on the server. Install it to enable sync.",
+        "服务器上未安装 obsidian-headless（ob CLI）。安装后才能启用同步。",
       );
     }
 
@@ -175,7 +175,7 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
       this.plugin;
 
     if (!serverStatus) {
-      return serverStatusFailed ? [] : [syncGroup("Vault sync", [])];
+      return serverStatusFailed ? [] : [syncGroup("仓库同步", [])];
     }
 
     if (!serverStatus.installed) {
@@ -184,13 +184,13 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
 
     if (!serverStatus.authenticated) {
       return [
-        syncGroup("Vault sync", [
+        syncGroup("仓库同步", [
           {
-            name: "Sync not configured",
-            desc: "Sign in to your Obsidian Sync account to set up sync.",
+            name: "同步未配置",
+            desc: "登录你的 Obsidian Sync 账户以设置同步。",
             render: (setting) => {
               setting.addButton((btn) => {
-                btn.setButtonText("Set up sync");
+                btn.setButtonText("设置同步");
                 btn.buttonEl.disabled = true;
               });
             },
@@ -202,30 +202,30 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
     if (vaultsError) {
       return [
         syncGroup(undefined, [
-          warningDefinition(`Failed to load sync state: ${vaultsError}`),
+          warningDefinition(`加载同步状态失败：${vaultsError}`),
         ]),
       ];
     }
 
     if (!vaults) {
-      return [syncGroup("Vault sync", [])];
+      return [syncGroup("仓库同步", [])];
     }
 
     const vaultId = this.app.vault.getName();
     const vaultState = vaults.find((v) => v.vaultId === vaultId);
 
     if (!vaultState) {
-      return [syncGroup("Vault sync", [this.syncSetupDefinition(vaultId)])];
+      return [syncGroup("仓库同步", [this.syncSetupDefinition(vaultId)])];
     }
 
     const syncConfig = readSyncConfig(vaultState);
 
     return [
       syncGroup(
-        "Vault sync",
+        "仓库同步",
         this.vaultSyncDefinitions(vaultId, vaultState, syncConfig),
       ),
-      syncGroup("Selective sync", [
+      syncGroup("选择性同步", [
         this.excludedFoldersDefinition(vaultId, syncConfig),
         ...this.optionToggleDefinitions(
           vaultId,
@@ -235,7 +235,7 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
         ),
       ]),
       syncGroup(
-        "Vault configuration sync",
+        "仓库配置同步",
         this.optionToggleDefinitions(
           vaultId,
           syncConfig,
@@ -252,24 +252,24 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
 
       new Notice(
         restarted
-          ? "Sync settings saved, sync restarted"
-          : "Sync settings saved",
+          ? "同步设置已保存，同步已重启"
+          : "同步设置已保存",
       );
       this.plugin.setVaultState(state);
     } catch (e) {
-      new Notice(`Failed to save sync settings: ${e.message}`);
+      new Notice(`保存同步设置失败：${e.message}`);
       this.update();
     }
   }
 
   syncSetupDefinition(vaultId) {
     return {
-      name: "Sync not configured",
-      desc: "This vault has not been linked to a remote vault yet.",
+      name: "同步未配置",
+      desc: "此仓库尚未链接到远程仓库。",
       render: (setting) => {
         setting.addButton((btn) => {
           btn
-            .setButtonText("Set up sync")
+            .setButtonText("设置同步")
             .setCta()
             .onClick(() => {
               const scope = this.app.setting.scope;
@@ -305,52 +305,52 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
   vaultSyncDefinitions(vaultId, vaultState, syncConfig) {
     return [
       {
-        name: "Remote vault",
-        desc: vaultState.remoteVaultName || vaultState.remoteVault || "unknown",
+        name: "远程仓库",
+        desc: vaultState.remoteVaultName || vaultState.remoteVault || "未知",
         render: (setting) => {
           setting.addButton((btn) => {
-            btn.setButtonText("Unlink");
+            btn.setButtonText("取消链接");
             btn.buttonEl.addClass("mod-destructive");
             btn.onClick(async () => {
               try {
                 await api.unlinkVault(vaultId);
-                new Notice("Vault unlinked");
+                new Notice("仓库已取消链接");
                 await this.plugin.loadVaults();
               } catch (e) {
-                new Notice(`Failed to unlink: ${e.message}`);
+                new Notice(`取消链接失败：${e.message}`);
               }
             });
           });
         },
       },
       {
-        name: "Sync status",
+        name: "同步状态",
         desc: describeSyncStatus(vaultState),
         render: (setting) => {
           setting.addButton((btn) => {
             if (vaultState.status === "running") {
-              btn.setButtonText("Stop sync");
+              btn.setButtonText("停止同步");
               btn.buttonEl.addClass("mod-destructive");
               btn.onClick(async () => {
                 try {
                   const { state } = await api.stopSync(vaultId);
-                  new Notice("Sync stopped");
+                  new Notice("同步已停止");
                   this.plugin.setVaultState(state);
                 } catch (e) {
-                  new Notice(`Failed to stop: ${e.message}`);
+                  new Notice(`停止失败：${e.message}`);
                 }
               });
             } else {
               btn
-                .setButtonText("Start sync")
+                .setButtonText("开始同步")
                 .setCta()
                 .onClick(async () => {
                   try {
                     const { state } = await api.startSync(vaultId);
-                    new Notice("Sync started");
+                    new Notice("同步已开始");
                     this.plugin.setVaultState(state);
                   } catch (e) {
-                    new Notice(`Failed to start: ${e.message}`);
+                    new Notice(`启动失败：${e.message}`);
                   }
                 });
             }
@@ -358,7 +358,7 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
         },
       },
       {
-        name: "Sync mode",
+        name: "同步模式",
         render: (setting) => {
           setting.addDropdown((dropdown) => {
             for (const syncMode of SYNC_MODES) {
@@ -373,11 +373,11 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
         },
       },
       {
-        name: "Sync log",
-        desc: "View recent sync activity.",
+        name: "同步日志",
+        desc: "查看最近的同步活动。",
         render: (setting) => {
           setting.addButton((btn) => {
-            btn.setButtonText("View").onClick(() => {
+            btn.setButtonText("查看").onClick(() => {
               new SyncLogModal(this.app, vaultId).open();
             });
           });
@@ -388,11 +388,11 @@ class HeadlessSyncSettingTab extends PluginSettingTab {
 
   excludedFoldersDefinition(vaultId, syncConfig) {
     return {
-      name: "Excluded folders",
+      name: "排除的文件夹",
       desc: describeExcludedFolders(syncConfig.excludedFolders.length),
       render: (setting) => {
         setting.addButton((btn) => {
-          btn.setButtonText("Manage").onClick(() => {
+          btn.setButtonText("管理").onClick(() => {
             this.openExcludedFoldersEditor(vaultId, syncConfig);
           });
         });

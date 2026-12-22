@@ -19,7 +19,7 @@ async function togglePlugin(pluginId, enable) {
 
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
-    throw new Error(data.error || `Failed to ${action} plugin`);
+    throw new Error(data.error || `无法${enable ? "启用" : "禁用"}插件`);
   }
 
   return res.json();
@@ -31,8 +31,8 @@ function settingDefinitions(tab) {
       type: "group",
       items: [
         messageDefinition(
-          "Ignis plugins extend server functionality and run alongside your vaults. " +
-            "They are separate from Obsidian's built-in plugins.",
+          "Ignis 插件扩展服务器功能，并与你的仓库一同运行。" +
+            "它们独立于 Obsidian 的内置插件。",
         ),
       ],
     },
@@ -47,14 +47,14 @@ function pluginDefinitions(tab) {
     return [
       messageDefinition(
         pluginList.loadFailed()
-          ? "Failed to load plugins."
-          : "Loading plugins...",
+          ? "加载插件失败。"
+          : "正在加载插件…",
       ),
     ];
   }
 
   if (plugins.length === 0) {
-    return [messageDefinition("No server plugins available.")];
+    return [messageDefinition("没有可用的服务器插件。")];
   }
 
   return plugins.map((plugin) => pluginDefinition(tab, plugin));
@@ -81,7 +81,7 @@ function pluginDefinition(tab, plugin) {
             pluginList.setEnabled(plugin.id, getVaultId(), value);
 
             new Notice(
-              `${plugin.name} ${value ? "enabled" : "disabled"} for this vault.`,
+              `${plugin.name} 已在此仓库中${value ? "启用" : "禁用"}。`,
             );
 
             // The server's WS broadcast drives the actual load/unload via virtual-plugin-loader.
@@ -90,7 +90,7 @@ function pluginDefinition(tab, plugin) {
               reconcilePluginTabs(tab.app.setting);
             }, 100);
           } catch (e) {
-            new Notice(`Failed: ${e.message}`);
+            new Notice(`操作失败：${e.message}`);
             toggle.setValue(!value);
           }
         });

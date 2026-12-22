@@ -22,21 +22,21 @@ function createIgnisTabs(app) {
     new IgnisSettingTab(
       app,
       "ignis-general",
-      "General",
+      "常规",
       "flame",
       generalTab.settingDefinitions,
     ),
     new IgnisSettingTab(
       app,
       "ignis-vault",
-      "Vault",
+      "仓库",
       "vault",
       vaultTab.settingDefinitions,
     ),
     new IgnisSettingTab(
       app,
       "ignis-core-plugins",
-      "Core plugins",
+      "核心插件",
       "blocks",
       serverPluginsTab.settingDefinitions,
     ),
@@ -71,10 +71,10 @@ function writeVersionRow(versionSetting, ignisVersion) {
   const desc = versionSetting.descEl;
 
   desc.empty();
-  desc.createEl("strong", { text: `Running in Ignis v${ignisVersion}` });
+  desc.createEl("strong", { text: `正在 Ignis v${ignisVersion} 中运行` });
   desc.createEl("br");
   desc.appendText(
-    "Obsidian is served through Ignis. There's no installer to update.",
+    "Obsidian 通过 Ignis 提供服务，无需通过安装程序更新。",
   );
 }
 
@@ -156,7 +156,7 @@ function injectIgnisSettings(setting, plugin) {
 
   setting.tabGroupContainerEl.appendChild(ignis.group);
 
-  const corePlugins = createGroup("Ignis Core Plugins", "ignis-core-plugins");
+  const corePlugins = createGroup("Ignis 核心插件", "ignis-core-plugins");
   setting.tabGroupContainerEl.appendChild(corePlugins.group);
 
   hideIgnisFromCommunityPlugins(setting);

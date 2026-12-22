@@ -26,10 +26,10 @@ function describeVaults(vaults) {
   return vaults
     .map(({ vault, fileCount }, i) =>
       i === 0
-        ? `${fileCount.toLocaleString()} files in ${vault}`
-        : `${fileCount.toLocaleString()} in ${vault}`,
+        ? `${vault} 中有 ${fileCount.toLocaleString()} 个文件`
+        : `${vault} 中有 ${fileCount.toLocaleString()} 个`,
     )
-    .join(", ");
+    .join("，");
 }
 
 function lastSegment(pluginDir) {

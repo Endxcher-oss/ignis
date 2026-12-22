@@ -19,7 +19,7 @@
 </script>
 
 <div class="popover-wrapper">
-  <button class="popover-trigger" on:click={onTriggerClick} title="Options">
+  <button class="popover-trigger" on:click={onTriggerClick} title="选项">
     <EllipsisVertical size="1rem" />
   </button>
 

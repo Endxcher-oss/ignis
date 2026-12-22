@@ -62,13 +62,13 @@ async function save(partial) {
     const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
-      throw new Error(data.error || "Save failed");
+      throw new Error(data.error || "保存失败");
     }
 
     set(data);
     return data;
   } catch (e) {
-    new Notice(`Failed to save setting: ${e.message}`);
+    new Notice(`保存设置失败：${e.message}`);
     return false;
   }
 }

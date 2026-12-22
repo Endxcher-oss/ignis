@@ -6,8 +6,8 @@ const { SyncBroadcaster } = require("./broadcaster");
 
 module.exports = {
   id: "headless-sync",
-  name: "Headless Sync",
-  description: "Server-side vault sync via obsidian-headless CLI",
+  name: "无头同步",
+  description: "通过 obsidian-headless CLI 在服务器端同步仓库",
   version: "0.3.0",
   //TODO: add server plugin manifest
 

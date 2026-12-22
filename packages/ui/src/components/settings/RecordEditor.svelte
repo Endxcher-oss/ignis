@@ -20,13 +20,13 @@
 
   function buildSummary(total, excludes, reincludes) {
     if (total === 0) {
-      return "No patterns yet";
+      return "尚无模式";
     }
 
-    let text = `${excludes} rule${excludes === 1 ? "" : "s"}`;
+    let text = `${excludes} 条规则`;
 
     if (reincludes > 0) {
-      text += ` · ${reincludes} re-include${reincludes === 1 ? "" : "s"}`;
+      text += ` · 重新包含 ${reincludes} 条`;
     }
 
     return text;
@@ -45,7 +45,7 @@
       return "!.obsidian/plugins/my-plugin/main.js";
     }
 
-    return "pattern";
+    return "模式";
   }
 
   function addRule() {
@@ -94,23 +94,23 @@
 <div class="backdrop" bind:this={backdropEl} on:click={onBackdrop}>
   <div class="panel">
     <div class="header">
-      <span class="title">{record ? "Edit rule set" : "New rule set"}</span>
-      <button class="close" type="button" title="Close" on:click={cancel}>
+      <span class="title">{record ? "编辑规则集" : "新建规则集"}</span>
+      <button class="close" type="button" title="关闭" on:click={cancel}>
         <X size={16} />
       </button>
     </div>
 
     <div class="body">
       <div class="field">
-        <span class="label">Name <span class="optional">optional</span></span>
+        <span class="label">名称 <span class="optional">可选</span></span>
         <input class="text-input" type="text" bind:value={name} />
       </div>
 
       <div class="patterns-head">
-        <span class="label">Patterns</span>
+        <span class="label">模式</span>
         <span class="legend">
           <span class="swatch"></span>
-          <span class="legend-label">! re-includes an excluded path</span>
+          <span class="legend-label">! 重新包含已排除的路径</span>
         </span>
       </div>
 
@@ -128,7 +128,7 @@
             <button
               class="trash"
               type="button"
-              title="Remove pattern"
+              title="移除模式"
               disabled={patterns.length === 1}
               on:click={() => removeRule(index)}
             >
@@ -138,7 +138,7 @@
         {/each}
 
         <button class="add-rule" type="button" on:click={addRule}>
-          <span class="plus">+</span> Add pattern
+          <span class="plus">+</span> 添加模式
         </button>
       </div>
     </div>
@@ -148,7 +148,7 @@
 
       <div class="footer-actions">
         <button class="cancel-btn" type="button" on:click={cancel}>
-          Cancel
+          取消
         </button>
         <button
           class="save-btn"
@@ -156,7 +156,7 @@
           disabled={!canSave}
           on:click={save}
         >
-          Save
+          保存
         </button>
       </div>
     </div>

@@ -1,77 +1,77 @@
 const SYNC_MODES = [
-  { key: "bidirectional", name: "Bidirectional" },
-  { key: "pull-only", name: "Pull only (remote to server)" },
-  { key: "mirror-remote", name: "Mirror remote (exact copy)" },
+  { key: "bidirectional", name: "双向" },
+  { key: "pull-only", name: "仅拉取（远程 → 服务器）" },
+  { key: "mirror-remote", name: "镜像远程（精确副本）" },
 ];
 
 const FILE_TYPES = [
   {
     key: "image",
-    name: "Sync images",
-    desc: "Sync image files with these extensions: bmp, png, jpg, jpeg, gif, svg, webp, avif.",
+    name: "同步图片",
+    desc: "同步扩展名为 bmp、png、jpg、jpeg、gif、svg、webp、avif 的图片文件。",
   },
   {
     key: "audio",
-    name: "Sync audio",
-    desc: "Sync audio files with these extensions: mp3, wav, m4a, 3gp, flac, ogg, oga, opus.",
+    name: "同步音频",
+    desc: "同步扩展名为 mp3、wav、m4a、3gp、flac、ogg、oga、opus 的音频文件。",
   },
   {
     key: "video",
-    name: "Sync videos",
-    desc: "Sync video files with these extensions: mp4, webm, ogv, mov, mkv.",
+    name: "同步视频",
+    desc: "同步扩展名为 mp4、webm、ogv、mov、mkv 的视频文件。",
   },
   {
     key: "pdf",
-    name: "Sync PDFs",
-    desc: "Sync PDF files.",
+    name: "同步 PDF",
+    desc: "同步 PDF 文件。",
   },
   {
     key: "unsupported",
-    name: "Sync all other types",
-    desc: "Sync files of every other type. Markdown, canvas and base files always sync.",
+    name: "同步其他所有类型",
+    desc: "同步所有其他类型的文件。Markdown、canvas 和 base 文件始终会同步。",
   },
 ];
 
 const CONFIG_CATEGORIES = [
   {
     key: "app",
-    name: "Main settings",
-    desc: "Sync editor, files and links, and other main settings.",
+    name: "主要设置",
+    desc: "同步编辑器、文件和链接以及其他主要设置。",
   },
   {
     key: "appearance",
-    name: "Appearance settings",
-    desc: "Sync appearance settings such as theme choice, dark mode and enabled snippets.",
+    name: "外观设置",
+    desc: "同步主题选择、深色模式和已启用的 CSS 片段等外观设置。",
   },
   {
     key: "appearance-data",
-    name: "Themes and snippets",
-    desc: "Sync installed themes and CSS snippets.",
+    name: "主题与片段",
+    desc: "同步已安装的主题和 CSS 片段。",
   },
   {
     key: "hotkey",
-    name: "Hotkeys",
-    desc: "Sync custom hotkeys.",
+    name: "快捷键",
+    desc: "同步自定义快捷键。",
   },
   {
     key: "core-plugin",
-    name: "Active core plugin list",
-    desc: "Sync which core plugins are enabled.",
+    name: "已启用的核心插件列表",
+    desc: "同步已启用的核心插件。",
   },
   {
     key: "core-plugin-data",
-    name: "Core plugin settings",
-    desc: "Sync the settings of core plugins.",
+    name: "核心插件设置",
+    desc: "同步核心插件的设置。",
   },
   {
     key: "community-plugin",
-    name: "Active community plugin list",
-    desc: "Sync which community plugins are enabled.",
+    name: "已启用的社区插件列表",
+    desc: "同步已启用的社区插件。",
   },
   {
     key: "community-plugin-data",
-    name: "Installed community plugins",
-    desc: "Sync installed community plugins and their settings.",
+    name: "已安装的社区插件",
+    desc: "同步已安装的社区插件及其设置。",
   },
 ];
 

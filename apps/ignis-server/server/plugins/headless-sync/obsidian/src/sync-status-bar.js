@@ -3,10 +3,10 @@ const { setIcon } = require("obsidian");
 const CHANNEL = "plugin:headless-sync";
 
 const TOOLTIP_MAP = {
-  running: "Syncing...",
-  synced: "Synced",
-  stopped: "Sync stopped",
-  error: "Sync error",
+  running: "同步中…",
+  synced: "已同步",
+  stopped: "同步已停止",
+  error: "同步出错",
 };
 
 function initSyncStatusBar(plugin) {
@@ -108,7 +108,7 @@ function initSyncStatusBar(plugin) {
   }
 
   function formatPopoverText(prefix, path) {
-    return `${prefix}: ${truncatePath(path, 46 - prefix.length)}`;
+    return `${prefix}：${truncatePath(path, 46 - prefix.length)}`;
   }
 
   function updatePopoverText(text) {
@@ -127,31 +127,31 @@ function initSyncStatusBar(plugin) {
     let match = line.match(/^(?:Downloading|Downloaded)\s+(.+)$/);
 
     if (match) {
-      return { prefix: "Syncing", path: match[1].trim() };
+      return { prefix: "同步中", path: match[1].trim() };
     }
 
     match = line.match(/^(?:Uploading file|Upload complete|New file)\s+(.+)$/);
 
     if (match) {
-      return { prefix: "Syncing", path: match[1].trim() };
+      return { prefix: "同步中", path: match[1].trim() };
     }
 
     match = line.match(/^Deleting\s+(.+)$/);
 
     if (match) {
-      return { prefix: "Deleting", path: match[1].trim() };
+      return { prefix: "删除中", path: match[1].trim() };
     }
 
     match = line.match(/^Push:\s+(.+?)\s+\(updated\)$/);
 
     if (match) {
-      return { prefix: "Syncing", path: match[1].trim() };
+      return { prefix: "同步中", path: match[1].trim() };
     }
 
     match = line.match(/^Push:\s+(.+?)\s+\(deleted\)$/);
 
     if (match) {
-      return { prefix: "Deleting", path: match[1].trim() };
+      return { prefix: "删除中", path: match[1].trim() };
     }
 
     return null;
@@ -201,7 +201,7 @@ function initSyncStatusBar(plugin) {
     syncedTimer = setTimeout(() => {
       syncedTimer = null;
       updateState("synced");
-      updatePopoverText("Synced");
+      updatePopoverText("已同步");
     }, 2000);
   }
 
@@ -250,7 +250,7 @@ function initSyncStatusBar(plugin) {
 
     if (!open && (currentStatus === "running" || currentStatus === "synced")) {
       cancelDeferredSynced();
-      updateState("error", "Server connection lost");
+      updateState("error", "服务器连接中断");
       wasDisconnected = true;
     } else if (open && wasDisconnected) {
       wasDisconnected = false;

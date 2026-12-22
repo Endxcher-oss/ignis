@@ -253,7 +253,7 @@ function updateBootProgress(received, total) {
   }
 
   const mb = (n) => (n / (1024 * 1024)).toFixed(1);
-  label.textContent = `Loading plugins... ${mb(received)}/${mb(total)} MB`;
+  label.textContent = `正在加载插件… ${mb(received)}/${mb(total)} MB`;
 }
 
 // Resolve the active workspace and snapshot the appearance config.

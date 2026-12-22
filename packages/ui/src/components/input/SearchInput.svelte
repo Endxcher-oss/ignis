@@ -3,7 +3,7 @@
   import { Search } from "lucide-svelte";
 
   export let value = "";
-  export let placeholder = "Search";
+  export let placeholder = "搜索";
 
   const dispatch = createEventDispatcher();
 

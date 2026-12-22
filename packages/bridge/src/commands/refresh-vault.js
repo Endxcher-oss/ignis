@@ -4,7 +4,7 @@ import { vaultService } from "@ignis/services";
 function registerRefreshVault(plugin) {
   plugin.addCommand({
     id: "refresh-vault-from-disk",
-    name: "Refresh vault from disk",
+    name: "从磁盘刷新仓库",
     callback: async () => {
       try {
         const result = await vaultService.refreshVault(
@@ -12,10 +12,10 @@ function registerRefreshVault(plugin) {
         );
 
         new Notice(
-          result.drifted ? "Vault refreshed" : "Vault already up to date",
+          result.drifted ? "仓库已刷新" : "仓库已是最新",
         );
       } catch (e) {
-        new Notice(`Refresh failed: ${e.message}`);
+        new Notice(`刷新失败：${e.message}`);
       }
     },
   });

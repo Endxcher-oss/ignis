@@ -48,11 +48,11 @@ installIgnisApi(wsClient, {
 
 const BRIDGE_MANIFEST = {
   id: "ignis-bridge",
-  name: "Ignis Bridge",
+  name: "Ignis 桥接",
   version: __IGNIS_VERSION__,
   minAppVersion: "1.13.0",
   description:
-    "Additional Ignis specific functionality and ignis plugin management.",
+    "Ignis 的附加功能以及 Ignis 插件管理。",
   author: "Nystik",
   authorUrl: "https://github.com/Nystik-gh/ignis",
   isDesktopOnly: false,

@@ -28,7 +28,7 @@ class IgnisHeadlessSyncPlugin extends Plugin {
 
     this.addCommand({
       id: "start-sync",
-      name: "Start server-side sync",
+      name: "启动服务器端同步",
       callback: async () => {
         try {
           await api.startSync(this.app.vault.getName());
@@ -40,7 +40,7 @@ class IgnisHeadlessSyncPlugin extends Plugin {
 
     this.addCommand({
       id: "stop-sync",
-      name: "Stop server-side sync",
+      name: "停止服务器端同步",
       callback: async () => {
         try {
           await api.stopSync(this.app.vault.getName());
@@ -52,7 +52,7 @@ class IgnisHeadlessSyncPlugin extends Plugin {
 
     this.addCommand({
       id: "show-status",
-      name: "Show sync status",
+      name: "显示同步状态",
       callback: () => {
         this.app.setting.open();
         this.app.setting.openTabById("ignis-headless-sync");

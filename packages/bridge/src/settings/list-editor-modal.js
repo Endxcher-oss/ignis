@@ -18,7 +18,7 @@ class ListEditorModal extends Modal {
         .addButton((btn) =>
           btn
             .setButtonText(
-              this.opts.recommended.buttonText || "Add recommended",
+              this.opts.recommended.buttonText || "添加推荐",
             )
             .onClick(() => this.addRecommended()),
         );
@@ -28,7 +28,7 @@ class ListEditorModal extends Modal {
     this.renderList();
 
     new Setting(this.contentEl)
-      .setName("Add entry")
+      .setName("添加条目")
       .addText((text) => {
         this.input = text;
         text.setPlaceholder(this.opts.placeholder || "");
@@ -42,7 +42,7 @@ class ListEditorModal extends Modal {
       })
       .addButton((btn) =>
         btn
-          .setButtonText("Add")
+          .setButtonText("添加")
           .setCta()
           .onClick(() => this.addCurrent()),
       );
@@ -69,7 +69,7 @@ class ListEditorModal extends Modal {
     }
 
     if (!this.addValues([entry])) {
-      new Notice("That entry is already in the list.");
+      new Notice("该条目已在列表中。");
       return;
     }
 
@@ -82,8 +82,8 @@ class ListEditorModal extends Modal {
 
     new Notice(
       added > 0
-        ? `Added ${added} host${added === 1 ? "" : "s"}.`
-        : "All recommended hosts are already in the list.",
+        ? `已添加 ${added} 个主机。`
+        : "所有推荐主机都已在列表中。",
     );
   }
 
@@ -108,7 +108,7 @@ class ListEditorModal extends Modal {
       new Setting(this.listEl).setName(entry).addExtraButton((btn) =>
         btn
           .setIcon("trash-2")
-          .setTooltip("Remove")
+          .setTooltip("移除")
           .onClick(() => this.remove(entry)),
       );
     }

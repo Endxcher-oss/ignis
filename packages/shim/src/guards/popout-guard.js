@@ -7,7 +7,7 @@ const WORKSPACES_PATH = ".obsidian/workspaces.json";
 
 const LAYOUT_PATH = /^\.obsidian\/workspace(\.[^/]+)?\.json$/;
 
-const NOTICE_TEXT = "Pop-out windows aren't available in the browser.";
+const NOTICE_TEXT = "浏览器中不支持弹出窗口。";
 
 const floatingByPath = new Map();
 const floatingByPreset = new Map();

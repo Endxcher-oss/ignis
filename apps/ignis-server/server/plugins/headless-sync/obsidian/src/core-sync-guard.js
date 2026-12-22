@@ -18,7 +18,7 @@ function isCoreSyncEnabled() {
 
 function showConflictWarning(title, message) {
   if (!window.IgnisUI?.MessageDialog) {
-    new Notice(`${title}: ${message}`, 10000);
+    new Notice(`${title}：${message}`, 10000);
     return;
   }
 
@@ -64,10 +64,10 @@ function startCoreSyncGuard(plugin, api) {
 
     if (enabled && !wasEnabled) {
       showConflictWarning(
-        "Headless Sync Stopped",
-        "Obsidian Sync has been enabled. Headless Sync has been automatically " +
-          "stopped to avoid conflicts between the two sync methods.\n\n" +
-          "To use Headless Sync again, disable Obsidian Sync in Core Plugins.",
+        "无头同步已停止",
+        "Obsidian Sync 已启用。为避免两种同步方式冲突，" +
+          "无头同步已自动停止。\n\n" +
+          "如需再次使用无头同步，请在“核心插件”中禁用 Obsidian Sync。",
       );
     }
 

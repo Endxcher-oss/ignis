@@ -6,7 +6,7 @@ import { forceConfigValue } from "./forced-config.js";
 function disableNativeMenuToggle() {
   const apply = () => {
     document.querySelectorAll(".setting-item-name").forEach((nameEl) => {
-      if (!/native.?menu/i.test(nameEl.textContent)) {
+      if (!/native.?menu|原生菜单/i.test(nameEl.textContent)) {
         return;
       }
 
@@ -24,7 +24,7 @@ function disableNativeMenuToggle() {
 
       if (container) {
         container.title =
-          "Forced off in Ignis - browser context can't render native menus.";
+          "在 Ignis 中已强制关闭——浏览器环境无法渲染原生菜单。";
       }
     });
   };

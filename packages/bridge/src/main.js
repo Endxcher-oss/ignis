@@ -54,7 +54,7 @@ class IgnisBridgePlugin extends Plugin {
       installReadingLock(this);
     }
 
-    this.addRibbonIcon("upload", "Upload file", () => {
+    this.addRibbonIcon("upload", "上传文件", () => {
       showFilePicker(this.app);
     });
 

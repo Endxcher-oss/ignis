@@ -107,9 +107,9 @@ async function startWorkaroundFlow(options, fingerprint) {
   console.log("[shim:dialog] Files staged for caller:", fingerprint);
 
   await showMessageDialog(
-    "Files Ready",
-    `Staged: ${names}\n\nPlease retry the action that brought you here. ` +
-      "The files will be provided automatically.",
+    "文件已就绪",
+    `已暂存：${names}\n\n请重试刚才的操作。` +
+      "文件将自动提供。",
   );
 }
 
@@ -185,12 +185,12 @@ export const dialogShim = {
 
     // Fire-and-forget: show warning, then optionally start workaround flow
     showConfirmDialog(
-      "Feature Not Available",
-      "This action requires a native file picker which is not available in the browser.",
-      "A workaround is available: select your files first, then retry the action. " +
-        "They will be provided automatically.\n\n" +
-        "Note: individual files must be under 200 MB.",
-      "Select Files",
+      "功能不可用",
+      "此操作需要原生文件选择器，而浏览器中不可用。",
+      "可使用替代方法：先选择文件，然后重试该操作。" +
+        "文件将自动提供。\n\n" +
+        "注意：单个文件必须小于 200 MB。",
+      "选择文件",
     ).then((confirmed) => {
       if (confirmed) {
         startWorkaroundFlow(options, callerFingerprint);
@@ -206,13 +206,13 @@ export const dialogShim = {
     }
 
     const defaultName =
-      options?.defaultPath?.split(/[/\\]/).pop() || "download";
+      options?.defaultPath?.split(/[/\\]/).pop() || "下载";
     const name = await showPromptDialog(
-      "Save File",
-      "Save as:",
-      "filename",
+      "保存文件",
+      "保存为：",
+      "文件名",
       defaultName,
-      "Save",
+      "保存",
     );
 
     if (!name) {
@@ -231,16 +231,16 @@ export const dialogShim = {
 
     const message = options.message || "";
     const detail = options.detail || "";
-    const buttons = options.buttons || ["OK"];
+    const buttons = options.buttons || ["确定"];
     const fullMessage = message + (detail ? "\n\n" + detail : "");
 
     if (buttons.length <= 1) {
-      await showMessageDialog(options.title || "Message", fullMessage);
+      await showMessageDialog(options.title || "消息", fullMessage);
       return { response: 0, checkboxChecked: false };
     }
 
     const result = await showConfirmDialog(
-      options.title || "Confirm",
+      options.title || "确认",
       message,
       detail,
       buttons[0],
