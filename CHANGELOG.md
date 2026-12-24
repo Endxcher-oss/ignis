@@ -10,6 +10,24 @@ All notable changes to this project will be documented in this file.
 - Boot prefetch now warms only enabled community plugins. Bulk note prefetch waits until the app has booted and the page is idle, and only fetches notes that are still uncached.
 - Mobile mode now follows the device rather than the window width: phones and tablets use Obsidian's mobile UI and its phone or tablet layout, while desktop browsers stay on the desktop UI.
 
+## [0.9.2] - Katla (2026-12-24)
+
+### Added
+
+- Experimental command execution: plugins can run allowlisted binaries on the server. Disabled by default.
+- Setup guide for Obsidian Git in the docs.
+- `ALLOWED_HOSTS` environment variable: limits the host names Ignis can be reached by.
+- `path.win32` shim.
+
+### Fixed
+
+- Changes made to a note outside the browser right after saving it are no longer missed.
+
+### Security
+
+- Malformed requests and WebSocket messages no longer crash the server.
+- Scripts in HTML and SVG files opened from a vault can no longer access Ignis.
+
 ## [0.9.1] - Katla (2026-12-04)
 
 ### Added
