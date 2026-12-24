@@ -81,7 +81,7 @@ Ignis currently ships as a self-hosted server, with a desktop plugin variant pla
 - Notes can be opened directly by URL via a `?file=` parameter, with an "as Ignis URL" option in the note menu 'Copy path' section.
 - Obsidian Sync in a logged-in tab, or server-side Headless Sync that runs without a tab open.
 - A cross-origin proxy for plugin requests, with a direct-fetch allowlist for CORS-friendly hosts.
-- A mobile UI on small screens.
+- A mobile UI on phones and tablets.
 - Saving Ignis to the home screen or desktop as a standalone window.
 
 See the [documentation](https://ignis.thiefling.com/docs/) for the full feature set and setup.

@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 
 - Obsidian pinned at 1.16.2.
 - Boot prefetch now warms only enabled community plugins. Bulk note prefetch waits until the app has booted and the page is idle, and only fetches notes that are still uncached.
+- Mobile mode now follows the device rather than the window width: phones and tablets use Obsidian's mobile UI and its phone or tablet layout, while desktop browsers stay on the desktop UI.
 
 ## [0.9.1] - Katla (2026-12-04)
 
