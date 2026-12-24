@@ -2,6 +2,7 @@
 
 const DESKTOP_RUNTIMES = {
   "1.15.1": { chrome: "150.0.7871.250", electron: "43.8.9" },
+  "1.16.2": { chrome: "156.0.8078.100", electron: "45.3.4" },
 };
 
 const FALLBACK_OS_SEGMENT = "Windows NT 10.0; Win64; x64";

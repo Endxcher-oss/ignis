@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Obsidian pinned at 1.16.2.
+
 ## [0.9.1] - Katla (2026-12-04)
 
 ### Added

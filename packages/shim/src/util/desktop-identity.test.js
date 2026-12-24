@@ -18,6 +18,11 @@ const DESKTOP_UA_1_15_1 =
   "(KHTML, like Gecko) obsidian/1.15.1 Chrome/150.0.7871.250 " +
   "Electron/43.8.9 Safari/537.36";
 
+const DESKTOP_UA_1_16_2 =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+  "(KHTML, like Gecko) obsidian/1.16.2 Chrome/156.0.8078.100 " +
+  "Electron/45.3.4 Safari/537.36";
+
 const realNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
 
 function headersWith({ userAgent = WINDOWS_UA, obsidianVersion } = {}) {
@@ -43,6 +48,12 @@ describe("desktop identity headers", () => {
   });
 
   it("templates the desktop user-agent for the pinned version", () => {
+    const headers = headersWith({ obsidianVersion: "1.16.2" });
+
+    expect(headers["user-agent"]).toBe(DESKTOP_UA_1_16_2);
+  });
+
+  it("maps an older known version to its own runtime pair", () => {
     const headers = headersWith({ obsidianVersion: "1.15.1" });
 
     expect(headers["user-agent"]).toBe(DESKTOP_UA_1_15_1);
@@ -52,16 +63,16 @@ describe("desktop identity headers", () => {
     const headers = headersWith({ obsidianVersion: "99.4.1" });
 
     expect(headers["user-agent"]).toContain("obsidian/99.4.1");
-    expect(headers["user-agent"]).toContain("Chrome/150.0.7871.250");
-    expect(headers["user-agent"]).toContain("Electron/43.8.9");
+    expect(headers["user-agent"]).toContain("Chrome/156.0.8078.100");
+    expect(headers["user-agent"]).toContain("Electron/45.3.4");
   });
 
   it("falls back to the newest table version when the bootstrap carried no version", () => {
     const missing = headersWith({ obsidianVersion: undefined });
     const placeholder = headersWith({ obsidianVersion: "0.0.0" });
 
-    expect(missing["user-agent"]).toBe(DESKTOP_UA_1_15_1);
-    expect(placeholder["user-agent"]).toBe(DESKTOP_UA_1_15_1);
+    expect(missing["user-agent"]).toBe(DESKTOP_UA_1_16_2);
+    expect(placeholder["user-agent"]).toBe(DESKTOP_UA_1_16_2);
   });
 
   it("takes the operating system segment and the platform from the real browser", () => {
@@ -82,7 +93,7 @@ describe("desktop identity headers", () => {
   it("falls back to the Windows segment when the browser user-agent has none", () => {
     const headers = headersWith({ userAgent: "shim-tests" });
 
-    expect(headers["user-agent"]).toBe(DESKTOP_UA_1_15_1);
+    expect(headers["user-agent"]).toBe(DESKTOP_UA_1_16_2);
     expect(headers["sec-ch-ua-platform"]).toBe('"Windows"');
   });
 });
