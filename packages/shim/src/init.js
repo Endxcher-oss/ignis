@@ -280,13 +280,17 @@ export function initialize() {
     applyServerSettings(bootstrap.settings);
 
     // Warm the caches before Obsidian boots.
-    // The priority slice (configs and plugin entry files) resolves window.__ignisBootReady, which the index.html injector waits on before appending Obsidian's scripts, so Obsidian's early reads hit the cache.
-    // The bulk slice streams afterward without blocking boot.
+    // The priority slice (configs and enabled plugin entry files) resolves window.__ignisBootReady, which the index.html injector waits on before appending Obsidian's scripts, so Obsidian's early reads hit the cache.
+    // Disabled plugin bundles and data are left for on-demand reads; the bulk slice waits for the app to boot and only fills what is still cold.
     const { priority } = prefetchVaultContent(
       window.__currentVaultId,
       bootstrap.tree,
       fsShim._contentCache,
-      { onProgress: updateBootProgress },
+      {
+        onProgress: updateBootProgress,
+        enabledPlugins: bootstrap.enabledCommunityPlugins,
+        deferBulk: true,
+      },
     );
 
     window.__ignisBooting = true;

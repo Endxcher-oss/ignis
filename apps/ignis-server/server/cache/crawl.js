@@ -37,6 +37,7 @@ const {
 } = require("./apply");
 const { invalidateVault } = require("./invalidate");
 const { suggestionsForTree } = require("./ignore-suggestions");
+const { readEnabledPlugins } = require("./enabled-plugins");
 
 async function walkTree(rootPath) {
   const tree = {};
@@ -124,12 +125,14 @@ function buildVaultList() {
   }));
 }
 
-function buildResponse(vaultId, vaultPath, tree, etag) {
+async function buildResponse(vaultId, vaultPath, tree, etag) {
   return {
     vault: buildVaultInfo(vaultId, vaultPath),
     vaultList: buildVaultList(),
     tree,
     etag,
+    // Obsidian's own community plugin list, not the Ignis server plugins below.
+    enabledCommunityPlugins: await readEnabledPlugins(vaultPath),
     plugins: getDiscoveredPlugins(),
     virtualPlugins: getVirtualPluginsForVault(vaultId, getVersion()),
     settings: {
@@ -190,7 +193,7 @@ async function buildEntry(vaultId) {
   try {
     const { tree, dirMtimes } = await crawlVault(vaultId, vaultPath);
 
-    const response = buildResponse(vaultId, vaultPath, tree, etag);
+    const response = await buildResponse(vaultId, vaultPath, tree, etag);
     const entry = { response, dirMtimes, compressed: {}, etag };
 
     await getOrCompress(entry);
@@ -421,7 +424,7 @@ async function reconcileVault(vaultId, { includeIgnored = false } = {}) {
 
     const etag = nextEtag();
     const replacement = {
-      response: buildResponse(vaultId, vaultPath, tree, etag),
+      response: await buildResponse(vaultId, vaultPath, tree, etag),
       dirMtimes,
       compressed: {},
       etag,

@@ -13,6 +13,10 @@ const {
 } = require("./tree-ops");
 const { markCompressionStale } = require("./compress");
 const { invalidateVault } = require("./invalidate");
+const {
+  readEnabledPlugins,
+  isCommunityPluginsPath,
+} = require("./enabled-plugins");
 
 const QUEUE_STALL_THRESHOLD_MS = 30 * 1000;
 
@@ -149,6 +153,14 @@ async function applyMutationRecord(vaultPath, entry, mutationRecord) {
       const added = await addMissingParentDirs(vaultPath, entry, relPath);
       const stored = setNode(entry.response.tree, relPath, mutationRecord.node);
 
+      if (isCommunityPluginsPath(relPath)) {
+        entry.response.enabledCommunityPlugins = await readEnabledPlugins(
+          vaultPath,
+        );
+
+        return true;
+      }
+
       return added || stored;
     }
 
@@ -167,11 +179,41 @@ async function applyMutationRecord(vaultPath, entry, mutationRecord) {
       return added || stored || recorded;
     }
 
-    case "deleted":
-      return removePath(entry, relPath);
+    case "deleted": {
+      const removed = removePath(entry, relPath);
 
-    case "rename":
-      return movePath(vaultPath, entry, relPath, mutationRecord.toPath);
+      if (isCommunityPluginsPath(relPath)) {
+        entry.response.enabledCommunityPlugins = await readEnabledPlugins(
+          vaultPath,
+        );
+
+        return true;
+      }
+
+      return removed;
+    }
+
+    case "rename": {
+      const moved = await movePath(
+        vaultPath,
+        entry,
+        relPath,
+        mutationRecord.toPath,
+      );
+
+      if (
+        isCommunityPluginsPath(relPath) ||
+        isCommunityPluginsPath(mutationRecord.toPath)
+      ) {
+        entry.response.enabledCommunityPlugins = await readEnabledPlugins(
+          vaultPath,
+        );
+
+        return true;
+      }
+
+      return moved;
+    }
 
     default:
       throw new Error(`unknown mutation type: ${mutationRecord.type}`);

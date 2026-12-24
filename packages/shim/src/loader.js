@@ -64,15 +64,19 @@ installCssOverrides(); // browser-specific CSS fixes
 installEmulateMobile();
 installBackNavigation(); // Load before app.js so our popstate runs before Obsidian's
 
-// Fallback that ends the boot window if layout-ready never fires.
-setTimeout(() => {
+// Ends the boot window. The prefetcher waits for this before starting low-priority bulk reads.
+function endBootWindow() {
   window.__ignisBooting = false;
-}, 20000);
+  window.dispatchEvent(new Event("ignis:boot-ready"));
+}
+
+// Fallback that ends the boot window if layout-ready never fires.
+setTimeout(endBootWindow, 20000);
 
 initialize(); // vault config, metadata cache, plugin prompt
 
 function onLayoutReady() {
-  window.__ignisBooting = false;
+  endBootWindow();
 }
 
 // Connect the shared WebSocket after everything is initialized; watcher and live-toggle subscribers attach to the same client.

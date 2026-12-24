@@ -24,6 +24,7 @@ function makeCache() {
 
   return {
     store,
+    has: (path) => store.has(path),
     pathUpdates: () => 0,
     setFromServer: (path, content) => {
       store.set(path, content);
@@ -215,6 +216,79 @@ describe("prefetchVaultContent plugin folder handling", () => {
     const bulk = fetchCalls[1] || [];
     expect(bulk).toContain(".obsidian/snippets/custom.css");
     expect(bulk).toContain(".obsidian/themes/MyTheme/theme.css");
+  });
+});
+
+describe("prefetchVaultContent enabled plugins", () => {
+  const pluginTree = {
+    ".obsidian/app.json": { type: "file", size: 100 },
+    ".obsidian/community-plugins.json": { type: "file", size: 50 },
+    ".obsidian/plugins/on/main.js": { type: "file", size: 1000 },
+    ".obsidian/plugins/on/manifest.json": { type: "file", size: 80 },
+    ".obsidian/plugins/on/styles.css": { type: "file", size: 200 },
+    ".obsidian/plugins/on/data.json": { type: "file", size: 300 },
+    ".obsidian/plugins/off/main.js": { type: "file", size: 2000 },
+    ".obsidian/plugins/off/manifest.json": { type: "file", size: 80 },
+    ".obsidian/plugins/off/styles.css": { type: "file", size: 200 },
+    ".obsidian/plugins/off/data.json": { type: "file", size: 300 },
+    "Note.md": { type: "file", size: 100 },
+  };
+
+  it("warms enabled plugin bundles and data, but keeps every manifest", async () => {
+    const result = prefetchVaultContent("v", pluginTree, makeCache(), {
+      enabledPlugins: ["on"],
+    });
+    await result.bulk;
+
+    const priority = fetchCalls[0];
+    const all = fetchCalls.flat();
+
+    expect(priority).toEqual(
+      expect.arrayContaining([
+        ".obsidian/app.json",
+        ".obsidian/community-plugins.json",
+        ".obsidian/plugins/on/manifest.json",
+        ".obsidian/plugins/off/manifest.json",
+        ".obsidian/plugins/on/main.js",
+        ".obsidian/plugins/on/styles.css",
+        ".obsidian/plugins/on/data.json",
+      ]),
+    );
+    expect(all).not.toContain(".obsidian/plugins/off/main.js");
+    expect(all).not.toContain(".obsidian/plugins/off/styles.css");
+    expect(all).not.toContain(".obsidian/plugins/off/data.json");
+    expect(all).toContain("Note.md");
+  });
+
+  it("does not warm any plugin entry files when no plugin is enabled", async () => {
+    const result = prefetchVaultContent("v", pluginTree, makeCache(), {
+      enabledPlugins: [],
+    });
+    await result.bulk;
+
+    const all = fetchCalls.flat();
+
+    expect(all).toContain(".obsidian/plugins/on/manifest.json");
+    expect(all).toContain(".obsidian/plugins/off/manifest.json");
+    expect(all).toContain("Note.md");
+    expect(all).not.toContain(".obsidian/plugins/on/main.js");
+    expect(all).not.toContain(".obsidian/plugins/on/data.json");
+    expect(all).not.toContain(".obsidian/plugins/off/main.js");
+    expect(all).not.toContain(".obsidian/plugins/off/data.json");
+  });
+
+  it("falls back to every plugin when the enabled list is unknown", async () => {
+    const result = prefetchVaultContent("v", pluginTree, makeCache(), {
+      enabledPlugins: null,
+    });
+    await result.bulk;
+
+    const all = fetchCalls.flat();
+
+    expect(all).toContain(".obsidian/plugins/on/main.js");
+    expect(all).toContain(".obsidian/plugins/on/data.json");
+    expect(all).toContain(".obsidian/plugins/off/main.js");
+    expect(all).toContain(".obsidian/plugins/off/data.json");
   });
 });
 

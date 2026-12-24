@@ -28,6 +28,7 @@ function makeCache() {
 
   return {
     store,
+    has: (path) => store.has(path),
     pathUpdates: () => 0,
     setFromServer: (path, content) => {
       store.set(path, content);
@@ -74,6 +75,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   delete globalThis.fetch;
   vi.restoreAllMocks();
 });
@@ -197,6 +199,72 @@ describe("prefetchVaultContent parallel batching", () => {
   });
 });
 
+describe("prefetchVaultContent bulk scheduling", () => {
+  it("waits for the readiness gate before fetching bulk", async () => {
+    let release;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    const result = prefetchVaultContent("v", tree, makeCache(), {
+      deferBulk: true,
+      bulkReady: gate,
+    });
+
+    await result.priority;
+    expect(fetchCalls.length).toBe(1);
+
+    release();
+    await result.bulk;
+    expect(fetchCalls.length).toBe(2);
+  });
+
+  it("skips bulk when data saver is on", async () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const result = prefetchVaultContent("v", tree, makeCache(), {
+      deferBulk: true,
+      saveData: true,
+    });
+
+    await result.priority;
+    await result.bulk;
+
+    expect(fetchCalls.length).toBe(1);
+  });
+
+  it("waits for the app boot window before fetching bulk", async () => {
+    let finishBoot;
+    let runIdle;
+
+    vi.stubGlobal("window", {
+      __ignisBooting: true,
+      addEventListener: (name, fn) => {
+        if (name === "ignis:boot-ready") {
+          finishBoot = fn;
+        }
+      },
+    });
+    vi.stubGlobal("document", { readyState: "complete" });
+    vi.stubGlobal("requestIdleCallback", (fn) => {
+      runIdle = fn;
+    });
+
+    const result = prefetchVaultContent("v", tree, makeCache(), {
+      deferBulk: true,
+    });
+
+    await result.priority;
+    expect(fetchCalls.length).toBe(1);
+    await vi.waitFor(() => expect(finishBoot).toBeTypeOf("function"));
+
+    finishBoot();
+    await vi.waitFor(() => expect(runIdle).toBeTypeOf("function"));
+
+    runIdle();
+    await result.bulk;
+    expect(fetchCalls.length).toBe(2);
+  });
+});
+
 describe("prefetchVaultContent racing a write", () => {
   const note = { "Note.md": { type: "file", size: 6 } };
 
@@ -230,18 +298,36 @@ describe("prefetchVaultContent racing a write", () => {
     expect(cache.get("Note.md")).toBe("local");
   });
 
-  it("keeps content cached before the batch was sent", async () => {
-    const held = holdBatch();
+  it("skips a file that is already cached", async () => {
     const cache = new ContentCache();
 
     cache.set("Note.md", "local");
 
     const result = prefetchVaultContent("v", note, cache);
 
-    await vi.waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
-    held.release();
     await result.bulk;
 
+    expect(globalThis.fetch).not.toHaveBeenCalled();
     expect(cache.get("Note.md")).toBe("local");
+  });
+
+  it("fetches only the bulk files that are still cold", async () => {
+    const cache = new ContentCache();
+
+    cache.set("A.md", "local");
+
+    const result = prefetchVaultContent(
+      "v",
+      {
+        "A.md": { type: "file", size: 100 },
+        "B.md": { type: "file", size: 100 },
+      },
+      cache,
+    );
+
+    await result.bulk;
+
+    expect(fetchCalls.flat()).toEqual(["B.md"]);
+    expect(cache.get("A.md")).toBe("local");
   });
 });

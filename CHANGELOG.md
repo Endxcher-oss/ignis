@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Obsidian pinned at 1.16.2.
+- Boot prefetch now warms only enabled community plugins. Bulk note prefetch waits until the app has booted and the page is idle, and only fetches notes that are still uncached.
 
 ## [0.9.1] - Katla (2026-12-04)
 

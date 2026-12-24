@@ -195,6 +195,37 @@ describe("mutation types", () => {
   });
 });
 
+describe("community plugin list", () => {
+  it("is included in the bootstrap response", async () => {
+    seed(".obsidian/community-plugins.json", JSON.stringify(["calendar"]));
+
+    const entry = await build();
+
+    expect(entry.response.enabledCommunityPlugins).toEqual(["calendar"]);
+  });
+
+  it("refreshes when the list is modified", async () => {
+    seed(".obsidian/community-plugins.json", JSON.stringify(["calendar"]));
+
+    const entry = await build();
+
+    seed(
+      ".obsidian/community-plugins.json",
+      JSON.stringify(["calendar", "dataview"]),
+    );
+
+    await apply({
+      type: "modified",
+      path: ".obsidian/community-plugins.json",
+    });
+
+    expect(entry.response.enabledCommunityPlugins).toEqual([
+      "calendar",
+      "dataview",
+    ]);
+  });
+});
+
 describe("revision", () => {
   it("advances once per applied batch", async () => {
     const entry = await build();

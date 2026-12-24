@@ -46,7 +46,7 @@ export function isTextPath(path) {
   return TEXT_EXTENSIONS.has(path.slice(dot).toLowerCase());
 }
 
-// Boot-critical files: root .obsidian configs and each plugin's entry files.
+// Root .obsidian configs and every plugin's entry files are not plugin assets; prefetch selection narrows entries to enabled plugins.
 function isPriorityPath(path) {
   if (!path.startsWith(".obsidian/")) {
     return false;
@@ -61,6 +61,30 @@ function isPriorityPath(path) {
   );
 }
 
+function isPluginPath(path) {
+  return /^\.obsidian\/plugins\/[^/]+\//.test(path);
+}
+
+function isSharedPriorityPath(path) {
+  return (
+    /^\.obsidian\/[^/]+\.json$/.test(path) ||
+    /^\.obsidian\/plugins\/[^/]+\/manifest\.json$/.test(path)
+  );
+}
+
+function pluginEntryId(path) {
+  const match =
+    /^\.obsidian\/plugins\/([^/]+)\/(?:main\.js|styles\.css)$/.exec(path);
+
+  return match ? match[1] : null;
+}
+
+function pluginDataId(path) {
+  const match = /^\.obsidian\/plugins\/([^/]+)\/data\.json$/.exec(path);
+
+  return match ? match[1] : null;
+}
+
 function isDataJsonPath(path) {
   return /^\.obsidian\/plugins\/[^/]+\/data\.json$/.test(path);
 }
@@ -68,7 +92,7 @@ function isDataJsonPath(path) {
 // Plugin-internal files (icon packs, fonts) are read on demand, never at boot, and a plugin can bundle tens of thousands, so bulk skips them.
 export function isPluginAsset(path) {
   return (
-    /^\.obsidian\/plugins\/[^/]+\//.test(path) &&
+    isPluginPath(path) &&
     !isPriorityPath(path) &&
     !isDataJsonPath(path)
   );
@@ -129,44 +153,115 @@ function collectSlice(entries, predicate, perFileCap, budget, label) {
   return { files, bytes };
 }
 
-function selectPrefetchTargets(tree, totalBudget) {
+function selectPrefetchTargets(tree, totalBudget, enabledPlugins) {
   // Tree key order matches directory traversal (the server walk emits parent before children).
   const entries = Object.entries(tree);
+  const enabled = Array.isArray(enabledPlugins)
+    ? new Set(enabledPlugins)
+    : null;
+  const pluginIsEnabled = (id) => enabled === null || enabled.has(id);
 
   // Priority draws from the whole budget first since its files are read during boot; warming them up front beats reading them on demand.
-  // Admit the core boot files before each plugin's data.json so a large data.json cannot crowd out a core file.
+  // Admit the core boot files and enabled plugin bundles before data.json so a large data.json cannot crowd out a core file.
   const core = collectSlice(
     entries,
-    isPriorityPath,
+    isSharedPriorityPath,
     PRIORITY_MAX_FILE_BYTES,
     totalBudget,
     "priority",
   );
 
-  const data = collectSlice(
+  const bundles = collectSlice(
     entries,
-    isDataJsonPath,
+    (path) => {
+      const id = pluginEntryId(path);
+
+      return id !== null && pluginIsEnabled(id);
+    },
     PRIORITY_MAX_FILE_BYTES,
     totalBudget - core.bytes,
+    "priority",
+  );
+
+  const data = collectSlice(
+    entries,
+    (path) => {
+      const id = pluginDataId(path);
+
+      return id !== null && pluginIsEnabled(id);
+    },
+    PRIORITY_MAX_FILE_BYTES,
+    totalBudget - core.bytes - bundles.bytes,
     "data.json",
   );
 
   const priority = {
-    files: [...core.files, ...data.files],
-    bytes: core.bytes + data.bytes,
+    files: [...core.files, ...bundles.files, ...data.files],
+    bytes: core.bytes + bundles.bytes + data.bytes,
   };
 
   const admitted = new Set(priority.files.map((f) => f.path));
 
   const bulk = collectSlice(
     entries,
-    (path) => !admitted.has(path) && !isPluginAsset(path),
+    (path) => !admitted.has(path) && !isPluginPath(path),
     MAX_FILE_BYTES,
     totalBudget - priority.bytes,
     "bulk",
   );
 
   return { priority, bulk };
+}
+
+function dataSaverEnabled() {
+  return (
+    typeof navigator !== "undefined" &&
+    navigator.connection &&
+    navigator.connection.saveData === true
+  );
+}
+
+// Bulk reads are not needed to boot, so wait for the app's boot window to close, then for the page to load and go idle.
+function waitForAppBoot() {
+  if (typeof window === "undefined" || window.__ignisBooting !== true) {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    window.addEventListener("ignis:boot-ready", resolve, { once: true });
+  });
+}
+
+function waitForPageIdle() {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    const schedule = () => {
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(() => resolve(), { timeout: 5000 });
+      } else {
+        setTimeout(resolve, 2000);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+  });
+}
+
+function waitForBulk(options) {
+  if (options.bulkReady) {
+    return options.bulkReady;
+  }
+
+  return options.deferBulk
+    ? waitForAppBoot().then(waitForPageIdle)
+    : Promise.resolve();
 }
 
 export async function fetchBatch(vaultId, paths) {
@@ -277,7 +372,11 @@ export function prefetchVaultContent(
   }
 
   const totalBudget = prefetchByteBudget(contentCache);
-  const { priority, bulk } = selectPrefetchTargets(tree, totalBudget);
+  const { priority, bulk } = selectPrefetchTargets(
+    tree,
+    totalBudget,
+    options.enabledPlugins,
+  );
 
   const priorityDone = runBatches(
     vaultId,
@@ -287,10 +386,45 @@ export function prefetchVaultContent(
     options.onProgress,
   );
 
-  // Bulk streams after priority so it does not contend for connections while boot waits on priority, and swallows its own rejection.
+  // Bulk streams after priority so it does not contend for connections while boot waits on priority.
+  // In the app it also waits for the page to load (and is skipped in data-saver mode), since boot does not need it.
   const bulkDone = priorityDone
     .catch(() => {})
-    .then(() => runBatches(vaultId, bulk, contentCache, "bulk"))
+    .then(async () => {
+      if (bulk.files.length === 0) {
+        return;
+      }
+
+      const saveData =
+        options.saveData !== undefined ? options.saveData : dataSaverEnabled();
+
+      if (saveData) {
+        console.log("[ignis] Bulk prefetch skipped: data saver is on");
+
+        return;
+      }
+
+      await waitForBulk(options);
+
+      // The app may have read some notes while bulk waited; only fetch what is still cold.
+      const remaining = bulk.files.filter(
+        (file) => !contentCache.has(file.path),
+      );
+
+      if (remaining.length === 0) {
+        return;
+      }
+
+      await runBatches(
+        vaultId,
+        {
+          files: remaining,
+          bytes: remaining.reduce((total, file) => total + file.size, 0),
+        },
+        contentCache,
+        "bulk",
+      );
+    })
     .catch((e) => {
       console.warn("[ignis] Prefetch bulk failed:", e && e.message);
     });
